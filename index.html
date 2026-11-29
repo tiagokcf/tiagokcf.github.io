@@ -3,463 +3,966 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tiago Cardoso | Curriculum Vitae & Trajetória</title>
+    <title>Tiago Cardoso | Engenharia Geoespacial, Terreno & Análise de Risco</title>
     <style>
         :root {
-            --bg-color: #0b0f19;
-            --card-bg: rgba(17, 24, 39, 0.7);
-            --accent-color: #38bdf8;
-            --text-main: #f3f4f6;
-            --text-muted: #9ca3af;
-            --border-color: #1e293b;
-            --hover-bg: rgba(30, 41, 59, 0.5);
+            --bg-main: #070b14;
+            --bg-card: #0f172a;
+            --bg-card-hover: #162038;
+            --bg-evidence: #09101f;
+            --accent: #38bdf8;
+            --accent-soft: rgba(56, 189, 248, 0.14);
+            --accent-warm: #f59e0b;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top right, #0f1d36 0%, var(--bg-main) 55%);
+            color: var(--text-primary);
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
             margin: 0;
-            padding: 40px 20px;
+            padding: 0;
+            line-height: 1.72;
+        }
+
+        .wrapper {
+            max-width: 940px;
+            margin: 0 auto;
+            padding: 46px 20px 80px;
+        }
+
+        /* HERO / MANIFESTO */
+        .hero {
+            background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(9, 14, 28, 0.96));
+            border: 1px solid var(--border);
+            border-left: 5px solid var(--accent);
+            border-radius: 14px;
+            padding: 38px 34px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+            margin-bottom: 30px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            background: var(--accent-soft);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .hero h1 {
+            font-size: 2.3rem;
+            margin: 0 0 12px 0;
+            color: #ffffff;
+            line-height: 1.2;
+        }
+
+        .hero .lead {
+            font-size: 1.08rem;
+            color: var(--text-secondary);
+            margin: 0 0 22px 0;
+            max-width: 820px;
+        }
+
+        .hero-links {
             display: flex;
-            flex-direction: column;
+            flex-wrap: wrap;
+            gap: 12px;
             align-items: center;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            font-size: 0.92rem;
+            color: var(--text-muted);
         }
 
-        .container {
-            max-width: 850px;
-            width: 100%;
+        .hero-links a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
         }
 
-        /* Cabeçalho do CV */
-        .cv-header {
-            padding: 35px;
-            border-left: 4px solid var(--accent-color);
-            background: var(--card-bg);
-            border-radius: 0 12px 12px 0;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            margin-bottom: 40px;
+        .hero-links a:hover {
+            text-decoration: underline;
         }
 
-        .cv-header h1 {
-            font-size: 2.4rem;
-            margin: 0 0 8px 0;
-            color: var(--accent-color);
-            letter-spacing: 0.5px;
+        /* BARRA DE NAVEGAÇÃO E CONTROLOS */
+        .controls-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 30px;
+            padding: 14px 18px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            position: sticky;
+            top: 12px;
+            z-index: 20;
+            backdrop-filter: blur(8px);
         }
 
-        .cv-header .subtitle {
-            font-size: 1.1rem;
-            color: var(--text-main);
-            font-weight: 500;
-            margin-bottom: 12px;
+        .nav-anchors {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            font-size: 0.88rem;
         }
 
-        .cv-header .contact-info {
+        .nav-anchors a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .nav-anchors a:hover {
+            color: var(--accent);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 8px;
+        }
+
+        button.ctrl-btn {
+            background: #1e293b;
+            color: var(--text-primary);
+            border: 1px solid #334155;
+            padding: 7px 13px;
+            border-radius: 8px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        button.ctrl-btn:hover {
+            background: var(--accent);
+            color: #070b14;
+            border-color: var(--accent);
+        }
+
+        /* CABEÇALHOS DE SECÇÃO */
+        .section-header {
+            margin: 46px 0 20px;
+        }
+
+        .section-label {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--accent-warm);
+            font-weight: 700;
+        }
+
+        .section-title {
+            font-size: 1.48rem;
+            margin: 4px 0 6px;
+            color: #ffffff;
+        }
+
+        .section-desc {
             font-size: 0.95rem;
             color: var(--text-muted);
-            line-height: 1.5;
+            margin: 0;
         }
 
-        /* Seções do Currículo */
-        .cv-section-title {
-            color: var(--accent-color);
-            font-size: 1.4rem;
-            margin-top: 40px;
-            margin-bottom: 20px;
-            border-bottom: 2px solid var(--border-color);
-            padding-bottom: 8px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Estrutura da Timeline / Lista do CV */
-        .cv-timeline {
+        /* TIMELINE & ACCORDION CARDS */
+        .timeline {
             position: relative;
-            border-left: 2px solid var(--border-color);
-            margin-left: 15px;
-            padding-left: 25px;
+            border-left: 2px solid var(--border);
+            margin-left: 14px;
+            padding-left: 26px;
         }
 
-        .cv-item {
+        .card-item {
             position: relative;
-            margin-bottom: 20px;
-            background: var(--card-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 8px;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            margin-bottom: 16px;
             overflow: hidden;
-            transition: all 0.3s ease;
+            transition: border-color 0.25s ease;
         }
 
-        .cv-item::before {
+        .card-item:hover {
+            border-color: #334155;
+        }
+
+        .timeline .card-item::before {
             content: '';
             position: absolute;
-            left: -32px;
-            top: 20px;
+            left: -33px;
+            top: 24px;
             width: 12px;
             height: 12px;
             border-radius: 50%;
-            background: var(--accent-color);
-            border: 2px solid var(--bg-color);
-            z-index: 2;
+            background: var(--accent);
+            box-shadow: 0 0 0 4px var(--bg-main);
         }
 
-        /* Header Clicável da Experiência */
-        .cv-item-header {
-            padding: 18px 20px;
+        .card-item.highlight-node::before {
+            background: var(--accent-warm);
+            box-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
+        }
+
+        .card-header {
+            padding: 19px 22px;
             cursor: pointer;
             display: flex;
             justify-content: space-between;
-            align-items: center;
+            align-items: flex-start;
+            gap: 16px;
             user-select: none;
-            transition: background 0.2s ease;
         }
 
-        .cv-item-header:hover {
-            background: var(--hover-bg);
+        .card-header:hover {
+            background: var(--bg-card-hover);
         }
 
-        .cv-item-title-group {
-            flex-grow: 1;
-        }
-
-        .cv-role {
-            font-size: 1.15rem;
-            font-weight: 600;
-            color: var(--text-main);
+        .card-kicker {
+            font-size: 0.76rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent);
+            font-weight: 700;
             margin-bottom: 4px;
         }
 
-        .cv-company {
-            font-size: 0.95rem;
-            color: var(--accent-color);
-            font-weight: 500;
+        .card-item.highlight-node .card-kicker {
+            color: var(--accent-warm);
         }
 
-        .cv-date {
-            font-size: 0.85rem;
+        .card-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin: 0 0 3px 0;
+        }
+
+        .card-subtitle {
+            font-size: 0.92rem;
             color: var(--text-muted);
+        }
+
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .period-badge {
+            font-size: 0.82rem;
             font-weight: 600;
-            white-space: nowrap;
-            margin-left: 15px;
+            color: var(--text-secondary);
             background: #1e293b;
-            padding: 4px 10px;
-            border-radius: 12px;
+            padding: 4px 11px;
+            border-radius: 999px;
+            white-space: nowrap;
         }
 
-        .toggle-icon {
-            margin-left: 15px;
-            font-size: 1.1rem;
-            color: var(--accent-color);
-            transition: transform 0.3s ease;
+        .arrow {
+            color: var(--accent);
+            font-size: 0.92rem;
+            transition: transform 0.25s ease;
         }
 
-        .cv-item.active .toggle-icon {
+        .card-item.open .arrow {
             transform: rotate(180deg);
         }
 
-        /* Conteúdo Narrativo Expandível (Storytelling) */
-        .cv-narrative-content {
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s cubic-bezier(0, 1, 0, 1);
-            background: rgba(15, 23, 42, 0.6);
-            border-top: 0px solid var(--border-color);
+        .card-body {
+            display: none;
+            padding: 0 22px 24px;
+            border-top: 1px solid var(--border);
+            background: rgba(9, 14, 28, 0.58);
         }
 
-        .cv-item.active .cv-narrative-content {
-            max-height: 2000px;
-            transition: max-height 0.4s ease-in-out;
-            border-top: 1px solid var(--border-color);
+        .card-item.open .card-body {
+            display: block;
         }
 
-        .narrative-inner {
-            padding: 20px;
-            font-size: 0.95rem;
-            line-height: 1.65;
-            color: #d1d5db;
+        .story-text {
+            color: var(--text-secondary);
+            font-size: 0.96rem;
+            margin-top: 18px;
         }
 
-        /* Estilo para Selo / Botão de Certificado */
-        .cert-seal {
-            margin-top: 15px;
-            background: rgba(30, 41, 59, 0.6);
-            border: 1px dashed var(--accent-color);
-            padding: 10px 14px;
-            border-radius: 6px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+        .story-text p {
+            margin: 0 0 14px 0;
+        }
+
+        .sub-list {
+            margin: 10px 0 14px 0;
+            padding-left: 20px;
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+        }
+
+        .sub-list li {
+            margin-bottom: 8px;
+        }
+
+        /* CAIXA DE PROVAS / COMPROVAÇÕES */
+        .evidence-box {
+            margin-top: 16px;
+            background: var(--bg-evidence);
+            border: 1px dashed #334155;
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            padding: 13px 16px;
+        }
+
+        .evidence-title {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.9px;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .evidence-list {
+            margin: 0;
+            padding-left: 18px;
+            font-size: 0.89rem;
+            color: var(--text-muted);
+        }
+
+        .evidence-list li {
+            margin-bottom: 5px;
+        }
+
+        .placeholder-tag {
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.76rem;
+            color: var(--accent-warm);
+            background: rgba(245, 158, 11, 0.12);
+            padding: 2px 7px;
+            border-radius: 4px;
+        }
+
+        /* CERTIFICAÇÕES & PRODUÇÕES */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 14px;
+            margin-top: 16px;
+        }
+
+        .cert-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px 18px;
+        }
+
+        .cert-period {
+            font-size: 0.78rem;
+            color: var(--accent);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .cert-card h4 {
+            margin: 0 0 6px 0;
+            font-size: 0.98rem;
+            color: #ffffff;
+        }
+
+        .cert-card p {
+            margin: 0;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        footer {
+            margin-top: 56px;
+            padding-top: 22px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.88rem;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 680px) {
+            .hero {
+                padding: 26px 20px;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .card-header {
+                flex-direction: column;
+            }
+            .card-meta {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .controls-bar {
+                position: static;
+            }
         }
     </style>
 </head>
 <body>
 
-    <div class="container">
+<div class="wrapper">
 
-        <!-- CABEÇALHO FORMAL DO CURRÍCULO -->
-        <div class="cv-header">
-            <h1>TIAGO CARDOSO DA COSTA RÊGO</h1>
-            <div class="subtitle">Mestrando em Engenharia Geoespacial | Geólogo | Gestão de Riscos e Operações</div>
-            <div class="contact-info">
-                📍 Porto, Portugal &nbsp;|&nbsp; ✉️ tiagocardosogeo@gmail.com &nbsp;|&nbsp; 🔗 linkedin.com/in/tiago-cardoso-geologo
-            </div>
+    <!-- MANIFESTO INICIAL -->
+    <header class="hero">
+        <span class="eyebrow">Química • Geologia • Risco • Engenharia Geoespacial</span>
+        <h1>Tiago Cardoso</h1>
+        <p class="lead">
+            A minha trajetória sempre nasceu do encontro entre observação rigorosa do mundo físico, leitura de risco e comunicação técnica. Comecei na química industrial e nos laboratórios, avancei para a geologia aplicada, o geoprocessamento e as operações de campo em sondagens geotécnicas e perfuração, atravessei anos de análise de risco, perícias e gestão internacional na América Latina e no setor energético, e hoje aprofundo essa base no <strong>Mestrado em Engenharia Geoespacial</strong> na Universidade do Porto — unindo vivência de terreno, dados espaciais e produção didática clara.
+        </p>
+        <div class="hero-links">
+            <span>📍 Porto, Portugal</span>
+            <span>•</span>
+            <a href="https://www.linkedin.com/in/tiago-geospatial" target="_blank" rel="noopener">LinkedIn</a>
+            <span>•</span>
+            <a href="mailto:tiagocardosogeo@gmail.com">tiagocardosogeo@gmail.com</a>
         </div>
+    </header>
 
-        <!-- 1. FORMAÇÃO ACADÉMICA E TECNOLÓGICA -->
-        <div class="cv-section-title">1. Formação Académica e Transição Tecnológica</div>
-        <div class="cv-timeline">
-
-            <!-- FCUP -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Mestrado em Engenharia Geoespacial (1.º Lugar na 1.ª Fase)</div>
-                        <div class="cv-company">Faculdade de Ciências da Universidade do Porto (FCUP)</div>
-                    </div>
-                    <span class="cv-date">2026 – Presente</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Canalizo toda a minha herança multidisciplinar — desde a química industrial até às operações petrolíferas, peritagens de engenharia e gestão de ativos globais — para a elite da inteligência espacial moderna na FCUP. O foco atual centra-se na modelação territorial, Sistemas de Informação Geográfica (SIG) avançados, cartografia digital, deteção remota por satélite e automação de processamento de dados com Python.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Politécnico de Lisboa -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Especialização em Computação & Dados (SQL e Python)</div>
-                        <div class="cv-company">Politécnico de Lisboa / Academia Portugal Digital</div>
-                    </div>
-                    <span class="cv-date">2024 – 2025</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Capacitei-me formalmente nas bases da engenharia de software e computação aplicada. Concluí módulos intensivos de Fundamentos de Bases de Dados (SQL) e Lógica de Programação (Python), preparando a ponte tecnológica definitiva entre a minha vasta experiência prática no terreno e a análise avançada de dados espaciais.
-                    </div>
-                </div>
-            </div>
-
-            <!-- UFRRJ -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Licenciatura (BSc) em Geologia</div>
-                        <div class="cv-company">Universidade Federal Rural do Rio de Janeiro (UFRRJ)</div>
-                    </div>
-                    <span class="cv-date">2005 – 2011</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Movido pela vontade de transitar da escala microscópica para a escala planetária, ingressei na Geologia da UFRRJ. O culminar da graduação deu-se com o Trabalho de Conclusão: <em>“A Qualidade Química das Águas Subterrâneas de Santo Antônio de Pádua, RJ”</em>, integrando a hidrogeoquímica ao mapeamento territorial. Paralelamente, acelerei a vertente prática através de estágios estratégicos no INEA (gestão ambiental e SIG do Comitê do Guandu) e no DRM (digitalização cartográfica).
-                    </div>
-                </div>
-            </div>
-
-            <!-- CEFETEQ -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Técnico em Química Industrial</div>
-                        <div class="cv-company">CEFET Química de Nilópolis (atual IFRJ)</div>
-                    </div>
-                    <span class="cv-date">2000 – 2004</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Com apenas 15 anos e um fascínio inegável por decifrar as engrenagens da matéria, ingressei no CEFETEQ. O rigor laboratorial moldou a minha disciplina mental em Química Orgânica, Analítica, Físico-Química e Operações Unitárias. Entre 2001 e 2002, assumi com paixão o cargo de <strong>Diretor de Imprensa no Grêmio Estudantil</strong>, co-orquestrando o <em>Jornal do Grêmio</em>, a rádio interna e marchando na linha da frente da mobilização pelo <strong>passe livre estudantil</strong> nas ruas do Rio de Janeiro.
-                        
-                        <div class="cert-seal">
-                            <span style="font-size: 0.85rem; color: #38bdf8; font-weight: bold;">🔒 Diploma Oficial (Verificação Segura)</span>
-                            <a href="#diploma" onclick="alert('Documento oficial emitido pelo MEC/CEFETEQ. Registo CRQ-III. Dados confidenciais ocultados por privacidade.'); return false;" style="background: #38bdf8; color: #0b0f19; padding: 5px 10px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; text-decoration: none;">Ver Diploma</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
+    <!-- BARRA DE NAVEGAÇÃO E CONTROLOS -->
+    <nav class="controls-bar" aria-label="Navegação da página">
+        <div class="nav-anchors">
+            <a href="#trajetoria">Trajetória Profissional</a>
+            <a href="#formacao">Formação & Estágios</a>
+            <a href="#certificacoes">Capacitações & Licenças</a>
+            <a href="#producoes">Produções & Lab</a>
         </div>
-
-        <!-- 2. EXPERIÊNCIA PROFISSIONAL -->
-        <div class="cv-section-title">2. Experiência Profissional & Operações de Campo</div>
-        <div class="cv-timeline">
-
-            <!-- Flexible Pipe Supplies -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Vice-Presidente de Negócios e Operações</div>
-                        <div class="cv-company">Flexible Pipe Supplies</div>
-                    </div>
-                    <span class="cv-date">2022 – 2024</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Fui um dos cofundadores da estrutura comercial e administrativa para tubos flexíveis RTP voltados para infraestruturas energéticas. Representei uma fábrica global e liderei a prospeção digital avançada, gerando um pipeline de projetos avaliado em mais de 70 milhões de dólares e realizando apresentações estratégicas para multinacionais como ENI, Ecopetrol e Ambipar.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Duna Energia / 3R Petroleum -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Geólogo de Perfuração Onshore</div>
-                        <div class="cv-company">Duna Energia / 3R Petroleum</div>
-                    </div>
-                    <span class="cv-date">2021 (Abr – Jul)</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Supervisionei operações de perfuração de poços em terra na Bacia Potiguar (formações Jandaíra e Açú). Conduzi a análise detalhada de amostras de calha, perfilagem geofísica (Nêutron, Caliper, Sónico) e modelação estrutural no software Winlog para identificação de novas oportunidades exploratórias.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Weisserberg SA -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Gerente Latam / Country Manager Brazil</div>
-                        <div class="cv-company">Weisserberg SA</div>
-                    </div>
-                    <span class="cv-date">2019 – 2022</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Liderei o escritório regional no Rio de Janeiro, supervisionando inspeções pré-risco industriais e consultoria de sinistros marítimos e complexos. Reportava diretamente à sede na Suíça, gerando inteligência de mercado e fechando contratos estratégicos de consultoria de grande envergadura na América Latina.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Aon Holdings -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Executivo de Contas Corporativas</div>
-                        <div class="cv-company">Aon Holdings</div>
-                    </div>
-                    <span class="cv-date">2018 – 2019</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Especializei-me na consultoria de gestão de riscos patrimoniais e operacionais para grandes contas industriais e mineiras no Centro-Oeste e Sudeste brasileiro. Desenvolvi vendas consultivas e acompanhei inspeções de risco in loco para proteção de ativos corporativos críticos.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Mapfre -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Gestor de Contas / Account Manager</div>
-                        <div class="cv-company">Grupo Segurador Banco do Brasil e Mapfre</div>
-                    </div>
-                    <span class="cv-date">2016 – 2018</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Fui o ponto de contacto técnico e comercial exclusivo para a corretora Aon no Sudeste brasileiro, gerindo a subscrição de riscos patrimoniais de grande envergadura. Superei as metas orçamentadas em 127% no primeiro ano, reestruturando a confiança de grandes contas corporativas.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Braemar Technical Services -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Gestor de Sinistros Sénior de Engenharia</div>
-                        <div class="cv-company">Braemar Technical Services</div>
-                    </div>
-                    <span class="cv-date">2014 – 2016</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Gerenciei operações técnicas na América Latina para regulação de grandes sinistros e perícias de engenharia forense em plataformas onshore/offshore, barragens e refinarias. Elaborei laudos periciais detalhados e conduzi investigações de engenharia de alta complexidade.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Schlumberger -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Geólogo Mudlogger Sénior / Field Engineer</div>
-                        <div class="cv-company">Schlumberger (SLB)</div>
-                    </div>
-                    <span class="cv-date">2012 – 2013</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Atuei na linha da frente da exploração petrolífera offshore em águas ultraprofundas para a Petrobras (Bacias de Campos, Santos e Pré-Sal). Fui responsável pelo monitoramento geológico de poços em tempo real, manutenção de sensores da cabine Mudlogging e testes de laboratório, participando ativamente em campanhas críticas de exploração.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Geodrill Engenharia -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Gerente Geotécnico / Field Manager</div>
-                        <div class="cv-company">Geodrill Engenharia</div>
-                    </div>
-                    <span class="cv-date">2011 – 2012</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Gerenciei equipas e projetos de sondagem geotécnica (percussiva e rotativa) no terreno. Fui responsável pela administração do escritório de campo, descrição de amostras e instalação de piezómetros para monitorização de solos, antecipando prazos contratuais de entrega e assegurando eficiência logística.
-                    </div>
-                </div>
-            </div>
-
-            <!-- Castrol Lubrificantes -->
-            <div class="cv-item">
-                <div class="cv-item-header">
-                    <div class="cv-item-title-group">
-                        <div class="cv-role">Estagiário de Química Industrial / Controlo de Qualidade</div>
-                        <div class="cv-company">Castrol Lubrificantes</div>
-                    </div>
-                    <span class="cv-date">2003 – 2004</span>
-                    <span class="toggle-icon">▼</span>
-                </div>
-                <div class="cv-narrative-content">
-                    <div class="narrative-inner">
-                        Atuação no chão de fábrica no controlo de qualidade e análise laboratorial rigorosa de matérias-primas e óleos industriais. Esta vivência inicial consolidou normas de segurança e disciplina operacional cruciais para o alicerce da minha carreira técnica.
-                    </div>
-                </div>
-            </div>
-
+        <div class="btn-group">
+            <button class="ctrl-btn" onclick="toggleAll(true)">Expandir tudo</button>
+            <button class="ctrl-btn" onclick="toggleAll(false)">Recolher tudo</button>
         </div>
+    </nav>
+
+    <!-- PARTE I: TRAJETÓRIA PROFISSIONAL -->
+    <section id="trajetoria" class="section-header">
+        <div class="section-label">Parte I • Experiência Técnica & Operacional</div>
+        <h2 class="section-title">Trajetória Profissional & de Terreno</h2>
+        <p class="section-desc">Clique em cada capítulo para ler o relato completo (clique para abrir ou recolher).</p>
+    </section>
+
+    <div class="timeline">
+
+        <!-- 1. CASTROL -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Capítulo 01 • Rigor Laboratorial & Controlo de Qualidade</div>
+                    <h3 class="card-title">Técnico em Química Industrial</h3>
+                    <div class="card-subtitle">Castrol Brasil LTDA (e atuação técnica na área química)</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">02/2003 – 07/2004</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Logo após a formação técnica em Química Industrial no CEFET de Nilópolis (atual IFRJ), iniciei minha vivência prática em rotina laboratorial e controle de qualidade na Castrol Brasil. Atuei diretamente na análise de matérias-primas, amostras de produção e óleos lubrificantes industriais e automotivos, emitindo laudos técnicos de conformidade e acompanhando padrões rigorosos de qualidade, saúde e segurança operacional (ISO 9000, ISO 14000 e Sistema de Gestão Integrado), mantendo atuação técnica na área química nesse ciclo inicial da carreira.</p>
+                    <p>Operar em um ambiente industrial de alta cadência produtiva consolidou disciplina analítica e rigor de procedimento, contribuindo também para iniciativas internas de otimização, metas de redução de custos e suporte técnico a treinamentos de qualidade.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Evidências & Espaço para Anexos</div>
+                    <ul class="evidence-list">
+                        <li>Controlo de qualidade laboratorial, análises físico-químicas e emissão de laudos sob normas ISO 9000 / ISO 14000.</li>
+                        <li><span class="placeholder-tag">[ADICIONAR COMPROVAÇÃO / NOTA TÉCNICA]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 2. GEODRILL -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Capítulo 02 • Geotecnia & Engenharia de Campo</div>
+                    <h3 class="card-title">Field Manager / Geólogo em Sondagens Geotécnicas</h3>
+                    <div class="card-subtitle">Geodrill Engenharia LTDA</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">11/2011 – 04/2012</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Já graduado em Geologia pela UFRRJ e apoiado na formação em cartografia, topografia e geologia de engenharia, assumi a coordenação de campo em campanhas de sondagem geotécnica (percussiva e rotativa). Na rotina de obra, conduzi a análise e descrição geológica de testemunhos e amostras de solo e rocha, instalação, ensaios e monitoramento contínuo de piezômetros e níveis freáticos, elaboração de perfis geológicos de campo e gestão técnica e administrativa do escritório de frente de obra.</p>
+                    <p>O planejamento logístico das frentes de perfuração e o controlo rigoroso da qualidade das amostras permitiram concluir campanha de sondagens com antecipação de prazo (10 dias antes do previsto em contrato), fortalecendo a confiança técnica junto ao cliente e a eficiência operacional do projeto.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Evidências & Espaço para Anexos</div>
+                    <ul class="evidence-list">
+                        <li>Sondagens percussivas e rotativas, descrição de testemunhos, instrumentação piezométrica e perfis geológicos.</li>
+                        <li><span class="placeholder-tag">[ADICIONAR PERFIL ESTRATIGRÁFICO / EXEMPLO ANONIMIZADO]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 3. SCHLUMBERGER -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Capítulo 03 • Operações Offshore & Subsuperfície</div>
+                    <h3 class="card-title">Field Engineer / Geólogo Mudlogger</h3>
+                    <div class="card-subtitle">Schlumberger (SLB) • Operações Offshore Brasil</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">07/2012 – 09/2013</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Apoiado na graduação em Geologia, na formação intensiva em <em>Full Mud Logging</em> (ELC Schlumberger, França) e nos treinamentos de segurança offshore e salvamento aquático (HUET), atuei no monitoramento geológico em tempo real em operações de perfuração no Brasil — incluindo campanhas em águas ultraprofundas e no Pré-sal nas Bacias de Campos e Santos (com participação ligada à descoberta de óleo em reservatórios carbonáticos no campo de Florim). Conduzi descrição de amostras de calha e testemunhos, ensaios de calcimetria e fluorescência, manutenção de sensores e equipamentos da cabine de <em>mudlogging</em>, construção de perfis estratigráficos e transmissão estruturada de dados do poço (sistemas EXATA e ALS3).</p>
+                    <p>Atuar em regime embarcado sob protocolos estritos de SSMA exigiu tomada de decisão rápida sob pressão, atuação na melhoria de condições de segurança na coleta de amostras, orientação técnica de equipe em cabine e interface direta em reuniões operacionais com a Petrobras.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Evidências & Espaço para Anexos</div>
+                    <ul class="evidence-list">
+                        <li>Monitoramento geológico em tempo real (Pré-sal / Bacias de Campos e Santos), software EXATA / ALS3 e controlo QA/QC.</li>
+                        <li><span class="placeholder-tag">[ADICIONAR MAPA DAS BACIAS / DIAGRAMA DE MUDLOGGING]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 4. BRAEMAR -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Capítulo 04 • Engenharia Forense, Bacias & Análise de Risco</div>
+                    <h3 class="card-title">Regulador de Sinistros / Engenharia e Risco</h3>
+                    <div class="card-subtitle">Braemar Adjusting • América Latina</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">04/2014 – 04/2016</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Aplicando minha formação em Geologia, geoprocessamento e análise de processos físicos e ambientais à engenharia forense e avaliação de riscos, atuei na regulação de sinistros complexos e em inspeções de pré-risco em infraestruturas e ativos industriais — incluindo sondas de perfuração, barragens, estradas, túneis, portos, estaleiros e plantas industriais. Conduzi vistorias técnicas em campo, estudos preliminares hidrográficos e geológicos de bacias sedimentares (como Rio Doce, Rio Madeira e Bacia Amazônica) e redação de laudos periciais detalhando causas, dinâmica dos eventos e medidas de mitigação.</p>
+                    <p>Complementando o trabalho de campo e perícia, apresentei palestras técnicas (sobre o ciclo hidrológico do Rio Amazonas e a cadeia <em>upstream</em> de petróleo e gás e seus riscos), conduzi mediações técnicas com seguradoras e parceiros para destravar processos complexos na América Latina e alcancei recuperações financeiras expressivas (mais de R$ 500 mil em 2015 e mais de € 100 mil no encerramento operacional de casos pendentes em 2016).</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Evidências & Espaço para Anexos</div>
+                    <ul class="evidence-list">
+                        <li>Inspeções de pré-risco em barragens, sondas e infraestruturas; estudos hidrológicos/geológicos de grandes bacias.</li>
+                        <li><span class="placeholder-tag">[ADICIONAR ESTUDO DE CASO / APRESENTAÇÃO TÉCNICA]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 5. MAPFRE -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Capítulo 05 • Subscrição Técnica & Riscos Patrimoniais</div>
+                    <h3 class="card-title">Gerente / Executivo de Contas Corporativas</h3>
+                    <div class="card-subtitle">Mapfre Seguros</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">06/2016 – 03/2018</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>A leitura técnica de ativos industriais, vulnerabilidades estruturais e exposições físicas serviu de alicerce para a análise de riscos patrimoniais e programas corporativos <em>non-life</em> / <em>Property</em>, traduzindo características de engenharia dos empreendimentos para critérios técnicos de subscrição e prevenção de perdas (complementado pela formação no Programa de Assessores Comerciais da Mapfre, 10/2016).</p>
+                    <p>Na frente de relacionamento e negociação corporativa, estruturei o atendimento técnico-comercial e atuei como ponto de contacto exclusivo para a corretora Aon no Sudeste, reconstruindo confiança e retomando produção em contas locais, com superação de 127% da meta orçada em 2016 e atuação com alçada de subscrição de riscos patrimoniais até R$ 150 milhões.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Evidências & Espaço para Anexos</div>
+                    <ul class="evidence-list">
+                        <li>Análise de exposições patrimoniais de grande porte e interface técnica com subscrição corporativa.</li>
+                        <li><span class="placeholder-tag">[ADICIONAR NOTA METODOLÓGICA SOBRE RISCO PATRIMONIAL]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 6. AON -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Capítulo 06 • Consultoria de Riscos Industriais & Mineração</div>
+                    <h3 class="card-title">Executivo de Contas / Consultoria de Riscos Corporativos</h3>
+                    <div class="card-subtitle">Aon Holdings (e atuação paralela em consultoria técnica e monitoramento espacial)</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">09/2018 – 09/2019</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>A bagagem em geociências, inspeções de campo e avaliação de riscos de engenharia permitiu diagnosticar vulnerabilidades operacionais e ambientais em grandes operações de mineração, siderurgia, energia e indústria em Minas Gerais e no Centro-Oeste, conduzindo visitas <em>in loco</em>, acompanhamento de inspeções técnicas e recomendações de mitigação e proteção de ativos (em paralelo a projetos de consultoria técnica de engenharia e monitoramento espacial / <em>Change Detection</em>).</p>
+                    <p>Na vertente consultiva e de negócios, estruturei soluções personalizadas em Riscos de Engenharia, Patrimonial, Responsabilidade Civil, Equipamentos, Transportes, D&O e Seguro Garantia para grandes contas estratégicas, alcançando avaliação de excelência junto aos clientes atendidos e 200% da meta de novos negócios em 2019.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Evidências & Espaço para Anexos</div>
+                    <ul class="evidence-list">
+                        <li>Visitas técnicas <em>in loco</em> em mineração e indústria pesada; suporte técnico em riscos de engenharia e ambientais.</li>
+                        <li><span class="placeholder-tag">[ADICIONAR ESTUDO DE CASO DE RISCO INDUSTRIAL]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 7. WEISSERBERG -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Capítulo 07 • Inspeções Técnicas & Coordenação Regional</div>
+                    <h3 class="card-title">Gerente LATAM / Consultoria e Inspeção de Riscos</h3>
+                    <div class="card-subtitle">Weisserberg S.A. (Sede em Lugano, Suíça)</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">09/2019 – 04/2022</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Com base técnica em geologia, engenharia de riscos e inspeções industriais e marítimas, coordenei avaliações técnicas, inspeções de pré-risco, auditorias periciais e análises de sinistros para operações industriais, energéticas e logísticas na América Latina, operando sob padrões internacionais de qualidade e conformidade reportados diretamente à sede na Suíça.</p>
+                    <p>Articulei o rigor técnico das inspeções com inteligência de mercado, planejamento regional e negociações estratégicas, incluindo a estruturação e celebração de contrato relevante de consultoria (referência de € 1 milhão em 2021) e o desenvolvimento contínuo de parcerias institucionais.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Evidências & Espaço para Anexos</div>
+                    <ul class="evidence-list">
+                        <li>Coordenação técnica regional LATAM e reporte estratégico internacional sob padrões suíços de auditoria e perícia.</li>
+                        <li><span class="placeholder-tag">[ADICIONAR RESUMO DE PROJETOS REGIONAIS]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 8. DUNA ENERGIA -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Capítulo 08 • Geologia de Poço & Modelação Estratigráfica</div>
+                    <h3 class="card-title">Onshore Drilling Geologist</h3>
+                    <div class="card-subtitle">Duna Energia S.A. • Bacia Potiguar (RN)</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">04/2021 – 06/2021</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Retornei diretamente à geologia de perfuração em operações terrestres na Bacia Potiguar (Serra do Mel, RN), com foco nas formações carbonáticas e siliciclásticas Jandaíra e Açu. Conduzi análise e controlo de qualidade de dados de subsuperfície em tempo real, descrição detalhada de amostras de calha, interpretação de perfis geofísicos (Nêutron, Caliper, Sónico) e modelação geológica no software Winlog para caracterização de reservatórios e formações.</p>
+                    <p>Transformei observações contínuas de poço em conjuntos de dados geológicos estruturados e documentação técnica clara para apoiar decisões operacionais e exploratórias da equipe de engenharia.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Evidências & Espaço para Anexos</div>
+                    <ul class="evidence-list">
+                        <li>Caracterização das formações Jandaíra e Açu, perfis geofísicos e modelação de poço em Winlog.</li>
+                        <li><span class="placeholder-tag">[ADICIONAR ESQUEMA GEOLÓGICO DA BACIA POTIGUAR]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- 9. FLEXIBLE PIPE SUPPLIES -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Capítulo 09 • Infraestrutura Energética & Prospeção Técnica</div>
+                    <h3 class="card-title">VP LATAM & Vice-Presidente of Business Development</h3>
+                    <div class="card-subtitle">Flexible Pipe Supplies • Setor de Energia & Dutos RTP</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">05/2022 – 04/2024</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Unindo a formação em química industrial e geologia ao conhecimento de operações de petróleo, gás e infraestruturas de transporte de fluidos, atuei na estruturação técnica e operacional voltada para tubulações termoplásticas reforçadas (RTP) aplicadas ao setor energético. O trabalho envolveu interpretar requisitos de projeto, levantar especificações e condições operacionais junto a equipas técnicas de operadoras e empresas de engenharia (como ENI, 3R, Ambipar, Ecopetrol, Cimontubo, ZEG Biogás e ANP) e traduzir essas exigências em propostas técnicas consistentes.</p>
+                    <p>Na frente de expansão internacional e negócios, coestruturei a operação e implementei um sistema de mapeamento de mercado e prospeção digital orientada por dados que gerou um pipeline superior a USD 70 milhões em seis meses, conduzindo apresentações técnicas e negociações estratégicas com grandes players do setor.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Evidências & Espaço para Anexos</div>
+                    <ul class="evidence-list">
+                        <li>Especificação técnica de dutos flexíveis RTP, interface com operadoras de energia e estruturação internacional.</li>
+                        <li><span class="placeholder-tag">[ADICIONAR DIAGRAMA TÉCNICO SOBRE DUTOS RTP]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
 
     </div>
 
-    <!-- SCRIPT JS PARA EXPANSÃO INTERATIVA -->
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const items = document.querySelectorAll('.cv-item-header');
+    <!-- PARTE II: FORMAÇÃO ACADÉMICA & ESTÁGIOS INTEGRADOS -->
+    <section id="formacao" class="section-header">
+        <div class="section-label">Parte II • Base Académica & Investigação</div>
+        <h2 class="section-title">Formação Académica, TCC & Estágios</h2>
+        <p class="section-desc">Cada formação com os respetivos estágios, projetos e linhas de especialização.</p>
+    </section>
 
-            items.forEach(header => {
-                header.addEventListener('click', function() {
-                    const parent = this.parentElement;
-                    
-                    // Alterna o item atual (Abre/Fecha)
-                    parent.classList.toggle('active');
-                });
-            });
+    <div class="timeline">
+
+        <!-- MESTRADO FCUP -->
+        <article class="card-item highlight-node open">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Formação Atual • Convergência Geoespacial</div>
+                    <h3 class="card-title">Mestrado em Engenharia Geoespacial</h3>
+                    <div class="card-subtitle">Faculdade de Ciências da Universidade do Porto (FCUP) • Portugal</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">05/2026 – Presente</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Ingressei em 1.º lugar na 1.ª fase no Mestrado em Engenharia Geoespacial da FCUP, consolidando a transição tecnológica que conecta mais de duas décadas de leitura física do terreno à ciência de dados espaciais. O percurso foca-se em Sistemas de Informação Geográfica (SIG) avançados, Sistemas de Referência e Geodesia, Cartografia Digital, Deteção Remota por Satélite, fotogrametria com drones e automação de fluxos espaciais em Python.</p>
+                    <p>Em paralelo às unidades curriculares, transformo o próprio estudo em produção técnica aberta — desenvolvendo projetos de SIG e conteúdos visuais didáticos sobre Sistemas de Referência, Astronomia e Geociências.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Comprovações & Entregas em Curso</div>
+                    <ul class="evidence-list">
+                        <li><strong>Projeto de SIG (FCUP):</strong> <span class="placeholder-tag">[INSERIR LINK DO REPOSITÓRIO / MAPA]</span></li>
+                        <li><strong>Sistemas de Referência & Geociências (Vídeos):</strong> <span class="placeholder-tag">[INSERIR LINK DO CANAL YOUTUBE]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- LICENCIATURA GEOLOGIA + TCC + ESTÁGIOS -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Graduação & Prática de Campo • Ciências da Terra</div>
+                    <h3 class="card-title">Licenciatura / Bacharelado em Geologia (com TCC e 4 Estágios)</h3>
+                    <div class="card-subtitle">Universidade Federal Rural do Rio de Janeiro (UFRRJ)</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">03/2005 – 11/2011</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Formação completa em Geologia pela UFRRJ (colação de grau em 11/2011), integrando mapeamento geológico, estratigrafia, geologia estrutural, hidrogeologia, geofísica, geoprocessamento, fotogeologia, prospeção e geologia de engenharia.</p>
+                    <p><strong>Trabalho de Conclusão de Curso (TCC — 07/2010):</strong> <em>“A Qualidade Química das Águas Subterrâneas de Santo Antônio de Pádua, RJ”</em> — investigação hidrogeoquímica relacionando litologia, circulação subterrânea e parâmetros físico-químicos da água.</p>
+                    <p><strong>Estágios realizados durante a graduação:</strong></p>
+                    <ul class="sub-list">
+                        <li><strong>DRM-RJ — Departamento de Recursos Minerais (05/2008 – 08/2008 • 206h):</strong> Geoprocessamento e ArcGIS, organização do projeto “Cartas Geológicas”, digitalização de mapas do projeto “APL de Santo Antônio de Pádua” e acompanhamento de trabalhos de campo e do projeto Caminhos Geológicos.</li>
+                        <li><strong>Departamento de Geologia — IA / UFRRJ (12/2008 – 06/2009 • 520h):</strong> Apoio ao desenvolvimento de projetos ambientais, geoprocessamento, análise de processos de passivo ambiental e rotinas técnicas em gestão territorial e risco ambiental.</li>
+                        <li><strong>Métodos de Lavra e Legislação Mineral — Depto. de Geologia UFRRJ (05/2008 – 11/2011 • 4.200h):</strong> Atividades de campo e escritório em legislação mineral e ambiental, elaboração de Relatórios Anuais de Lavra (RAL), apoio à regularização de empreendimentos mineiros e ensaios de caracterização química de águas subterrâneas.</li>
+                        <li><strong>INEA — Instituto Estadual do Ambiente (02/2011 – 12/2011 • 951h):</strong> Apoio técnico e geoprocessamento/SIG para o Comitê das Bacias Hidrográficas dos Rios Guandu, da Guarda e Guandu Mirim, mapeamento de carência de saneamento rural, gestão de risco ambiental (GERAM) e interface técnica no processo de licenciamento ambiental (incluindo o Aterro Sanitário de Seropédica).</li>
+                    </ul>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Provas & Espaço para Documentos Académicos</div>
+                    <ul class="evidence-list">
+                        <li>Diploma de Geólogo (UFRRJ, 11/2011) e certificados oficiais dos 4 estágios supervisionados.</li>
+                        <li><span class="placeholder-tag">[INSERIR LINK PARA O PDF DO TCC / MAPAS PRODUZIDOS]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- TÉCNICO EM QUÍMICA -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Formação Técnica • Base Analítica</div>
+                    <h3 class="card-title">Técnico em Química Industrial</h3>
+                    <div class="card-subtitle">CEFET Química de Nilópolis (atual IFRJ)</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">01/2000 – 02/2004</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Formação técnica intensiva em Química Analítica (Qualitativa e Quantitativa), Química Orgânica, Físico-Química, Operações Unitárias, Termodinâmica de Corrosão e Segurança Industrial, forjando a disciplina laboratorial que sustentou toda a minha carreira posterior.</p>
+                    <p>Em paralelo à bancada, atuei entre 2001 e 2002 como Diretor de Imprensa no Grêmio Estudantil, coordenando o jornal e a rádio interna e participando ativamente na comunicação e mobilização estudantil — experiência que consolidou a capacidade de traduzir temas técnicos para públicos amplos.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Provas & Espaço para Anexos</div>
+                    <ul class="evidence-list">
+                        <li>Diploma de Técnico em Química Industrial (CEFETEQ / IFRJ).</li>
+                        <li><span class="placeholder-tag">[ADICIONAR NOTA / REGISTO DO DIPLOMA]</span></li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+        <!-- TÉCNICO EM HARDWARE -->
+        <article class="card-item">
+            <div class="card-header" onclick="toggleCard(this)">
+                <div>
+                    <div class="card-kicker">Formação Complementar • Sistemas & Infraestrutura</div>
+                    <h3 class="card-title">Técnico em Hardware</h3>
+                    <div class="card-subtitle">Microcamp Internacional • 144 horas</div>
+                </div>
+                <div class="card-meta">
+                    <span class="period-badge">09/2004 – 09/2005</span>
+                    <span class="arrow">▼</span>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="story-text">
+                    <p>Capacitação prática em arquitetura de computadores, montagem, diagnóstico e manutenção de hardware e sistemas, competência que se mostrou diretamente útil anos depois na manutenção de equipamentos e sensores eletrónicos em cabines de <em>mudlogging</em> offshore.</p>
+                </div>
+                <div class="evidence-box">
+                    <div class="evidence-title">Comprovação</div>
+                    <ul class="evidence-list">
+                        <li>Certificado de conclusão (144h, concluído em 09/2005).</li>
+                    </ul>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <!-- PARTE III: CAPACITAÇÕES, CURSOS & LICENÇAS -->
+    <section id="certificacoes" class="section-header">
+        <div class="section-label">Parte III • Especialização Contínua</div>
+        <h2 class="section-title">Capacitações Técnicas & Licenças</h2>
+        <p class="section-desc">Formações certificadas em geotecnologias, deteção remota, drones, dados, petróleo & gás e sustentabilidade.</p>
+    </section>
+
+    <div class="cert-grid">
+        <div class="cert-card">
+            <div class="cert-period">10/2026 • 3 ECTS • Erasmus+ BIP</div>
+            <h4>From Drone Data to Digital Twins: Smart Technologies for Sustainable Infrastructure</h4>
+            <p>University of Applied Sciences in Nysa (Polónia) em parceria com U.Porto (FCUP/FEUP) e Politehnica Timișoara.</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">10/2026 • ANAC / EASA</div>
+            <h4>Licença Europeia de Piloto Remoto (Drones) — Categoria Aberta A1–A3</h4>
+            <p>Formação teórica certificada para operação segura de aeronaves não tripuladas em levantamentos e mapeamento.</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">08/2026 • 20 horas • AEB / INPE / UFSCar</div>
+            <h4>Sensoriamento Remoto — 2.ª Turma/2026</h4>
+            <p>Sensores ópticos, radar e térmicos; imagens Landsat, Sentinel e MODIS; resoluções e monitorização ambiental.</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">02/2026 – 03/2026 • 40 horas • ENAP</div>
+            <h4>Percepção e Mapeamento de Áreas de Risco Geológico</h4>
+            <p>Movimentos gravitacionais de massa, processos hídricos e erosivos, cartografia de risco e intervenções (Nota: 94,5).</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">02/2026 • 80 horas • ENAP</div>
+            <h4>Geoinformação na SPU: Conceitos, Fundamentos e Tecnologias</h4>
+            <p>Infraestrutura de Dados Espaciais (IDE), SIG/QGIS e gestão pública da geoinformação (Nota: 89,58).</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">09/2025 • 25 horas • Politécnico de Lisboa / NAU</div>
+            <h4>Fundamentos de Bases de Dados</h4>
+            <p>Modelação relacional, estruturação e consulta de dados no Instituto Superior de Engenharia de Lisboa (ISEL).</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">09/2025 • 4 horas • Academia Portugal Digital / NAU</div>
+            <h4>Fundamentos Básicos de Programação</h4>
+            <p>Lógica computacional e estruturação algorítmica aplicada à transição digital.</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">08/2024 & 12/2024 • 38 horas • InBS</div>
+            <h4>ESG: Fundamentos & ESG na Prática (Lucrando com Propósito)</h4>
+            <p>Governança ambiental, sustentabilidade aplicada a projetos e gestão responsável de ativos.</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">09/2023 – 03/2024 • 20 horas • UFSC</div>
+            <h4>Curso de Astronomia e Astronáutica — Nível Galileu Galilei</h4>
+            <p>Coordenadas geográficas e celestes, medição do tempo, gravitação, satélites e observação espacial.</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">10/2016 • 50 horas • Mapfre</div>
+            <h4>Programa de Assessores Comerciais</h4>
+            <p>Estruturação técnica de soluções corporativas e subscrição de riscos patrimoniais.</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">07/2012 – 08/2012 • 250 horas • ELC Schlumberger (França)</div>
+            <h4>Full Mud Logging Course & Segurança Offshore (HUET / CBSP)</h4>
+            <p>Formação internacional em aquisição de dados de poço em tempo real, sensores e segurança offshore (Falck Nutec).</p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">01/2007 • 60 horas • UFRRJ</div>
+            <h4>Geology of Iron Ore with Focus on the Iron Quadrangle</h4>
+            <p>Geologia de minério de ferro e metalogenia aplicada no Quadrilátero Ferrífero.</p>
+        </div>
+    </div>
+
+    <!-- PARTE IV: ARQUIVO VIVO / PRODUÇÕES -->
+    <section id="producoes" class="section-header">
+        <div class="section-label">Parte IV • Arquivo Vivo</div>
+        <h2 class="section-title">Produções & Laboratório em Curso</h2>
+        <p class="section-desc">Espaços preparados para ligar diretamente os seus repositórios, mapas e vídeos.</p>
+    </section>
+
+    <div class="cert-grid">
+        <div class="cert-card">
+            <div class="cert-period">SIG & Código</div>
+            <h4>Repositórios de Geoprocessamento & Python</h4>
+            <p>Fluxos de análise espacial, cartografia e automatização desenvolvidos no Mestrado em Engenharia Geoespacial (FCUP).<br><br><span class="placeholder-tag">[INSERIR LINK GITHUB]</span></p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">Comunicação Científica Visual</div>
+            <h4>Canal Didático: Astronomia & Geociências</h4>
+            <p>Explicações visuais e intuitivas sobre Sistemas de Referência, Geodesia, Terra e Cosmos.<br><br><span class="placeholder-tag">[INSERIR LINK YOUTUBE]</span></p>
+        </div>
+        <div class="cert-card">
+            <div class="cert-period">Dados Abertos & Risco</div>
+            <h4>Estudos de Caso & Notas Técnicas</h4>
+            <p>Análises curtas integrando dados Sentinel/Copernicus, risco geológico e ordenamento territorial.<br><br><span class="placeholder-tag">[INSERIR LINK ARTIGOS]</span></p>
+        </div>
+    </div>
+
+    <footer>
+        Tiago Cardoso • Portfólio Narrativo & Trajetória Técnico-Científica • Hospedado em GitHub Pages
+    </footer>
+
+</div>
+
+<script>
+    function toggleCard(headerEl) {
+        const card = headerEl.parentElement;
+        card.classList.toggle('open');
+    }
+
+    function toggleAll(expand) {
+        const cards = document.querySelectorAll('.card-item');
+        cards.forEach(card => {
+            if (expand) {
+                card.classList.add('open');
+            } else {
+                card.classList.remove('open');
+            }
         });
-    </script>
+    }
+</script>
+
 </body>
 </html>
