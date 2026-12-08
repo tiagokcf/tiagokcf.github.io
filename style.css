@@ -145,21 +145,22 @@ body {
 }
 
 .controls-bar-inner {
-    max-width: 960px;
+    max-width: 1120px;
     width: 100%;
     margin: 0 auto;
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
 }
 
 .nav-anchors {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 14px;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
+    white-space: nowrap;
 }
 
 .nav-anchors a {
@@ -174,9 +175,11 @@ body {
 
 .controls-right {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
 }
 
 .lang-group {
