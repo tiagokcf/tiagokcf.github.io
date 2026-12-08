@@ -3,7 +3,7 @@ let currentLang = 'en';
 
 function getTranslatedText(key, lang) {
     const targetLang = lang || currentLang || 'en';
-    const dict = window.translations || {};
+    const dict = window.translations || (typeof translations !== 'undefined' ? translations : {});
     if (dict[targetLang] && Object.prototype.hasOwnProperty.call(dict[targetLang], key)) {
         return dict[targetLang][key];
     }
@@ -29,7 +29,7 @@ function setLanguage(lang, persist) {
         } catch (e) {}
     }
 
-    document.documentElement.lang = currentLang;
+    document.documentElement.lang = currentLang === 'pt' ? 'pt-BR' : currentLang;
 
     document.querySelectorAll('.lang-btn').forEach(function (btn) {
         if (btn.getAttribute('data-lang') === currentLang) {
@@ -57,16 +57,16 @@ function toggleCard(headerEl) {
 }
 
 function toggleAll(expand) {
-    const cards = document.querySelectorAll('.card-item');
-    cards.forEach(function (card) {
-        if (expand) {
+    const shouldExpand = Boolean(expand);
+    document.querySelectorAll('.card-item').forEach(function (card) {
+        if (shouldExpand) {
             card.classList.add('open');
         } else {
             card.classList.remove('open');
         }
     });
     document.querySelectorAll('details.cert-box').forEach(function (det) {
-        det.open = Boolean(expand);
+        det.open = shouldExpand;
     });
 }
 
