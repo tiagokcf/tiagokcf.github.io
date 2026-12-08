@@ -701,9 +701,13 @@ footer {
     }
 }
 
+.lightbox {
+    z-index: 999;
+}
+
 @media (max-width: 680px) {
     .hero {
-        padding: 26px 20px;
+        padding: 24px 18px;
     }
     .hero-top {
         flex-direction: column;
@@ -720,12 +724,48 @@ footer {
         justify-content: space-between;
     }
     .controls-bar {
-        padding: 10px 14px;
+        padding: 7px 12px;
+    }
+    .controls-bar-inner {
+        gap: 6px;
+    }
+    .nav-anchors {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        white-space: nowrap;
+        gap: 12px;
+        font-size: 0.78rem;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+    }
+    .nav-anchors::-webkit-scrollbar {
+        display: none;
+    }
+    .controls-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+    }
+    .lang-group {
+        padding: 2px;
+        gap: 2px;
+    }
+    button.lang-btn {
+        padding: 3px 7px;
+        font-size: 0.72rem;
+    }
+    .btn-group {
+        gap: 5px;
+    }
+    button.ctrl-btn {
+        padding: 4px 8px;
+        font-size: 0.73rem;
     }
     .wrapper {
-        padding-top: 126px;
+        padding-top: 86px;
     }
     html {
-        scroll-padding-top: 120px;
+        scroll-padding-top: 80px;
     }
 }
