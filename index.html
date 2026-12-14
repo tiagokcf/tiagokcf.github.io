@@ -873,15 +873,47 @@
             <strong>Python | GeoPandas | Rasterio | GIS</strong>
         </p>
 
-        <a
-            href="https://github.com/tiagokcf/porto-project-EG4012"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link-pill"
-            data-i18n="porto.github"
+        <!-- MAPA DO PROJETO PORTO -->
+<div class="photo-grid" style="margin: 16px 0;">
+
+    <div
+        class="photo-card"
+        onclick="openCardLightbox(this, 'img/Mapa_Final_Porto.png')"
+        data-caption-key="porto.mapCaption"
+        role="button"
+        tabindex="0"
+        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCardLightbox(this, 'img/Mapa_Final_Porto.png');}"
+        aria-label="Ampliar mapa geoespacial do Porto"
+    >
+
+        <img
+            src="img/Mapa_Final_Porto.png"
+            alt="Mapa geoespacial do Porto com MDT, edifícios e rede viária"
+            loading="lazy"
+            style="width: 100%; height: auto;"
         >
-            View Project on GitHub ↗
-        </a>
+
+        <div
+            class="photo-caption"
+            data-i18n="porto.mapCaption"
+        >
+            Porto Geospatial Analysis | DTM, Buildings & Road Network
+        </div>
+
+    </div>
+
+</div>
+        
+        <a
+    href="https://github.com/tiagokcf/porto-project-EG4012"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="link-pill"
+    data-i18n="porto.github"
+>
+    View Project on GitHub ↗
+</a>
+
 
     </div>
 
