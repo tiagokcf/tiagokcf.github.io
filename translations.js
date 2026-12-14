@@ -930,6 +930,20 @@ Object.assign(translations.fr, {
 
 });
 
+// Legenda do mapa do Porto nos quatro idiomas
+
+translations.en["porto.mapCaption"] =
+    "Porto Geospatial Analysis | DTM, Buildings & Road Network";
+
+translations.pt["porto.mapCaption"] =
+    "Análise Geoespacial do Porto | MDT, Edifícios e Rede Viária";
+
+translations.es["porto.mapCaption"] =
+    "Análisis Geoespacial de Oporto | MDT, Edificios y Red Viaria";
+
+translations.fr["porto.mapCaption"] =
+    "Analyse Géospatiale de Porto | MNT, Bâtiments et Réseau Routier";
+
 // ============================================================
 // FIM DAS TRADUÇÕES DO PROJETO PORTO
 // ============================================================
