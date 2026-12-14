@@ -876,3 +876,60 @@ const translations = {
         "footer.text": "Tiago Cardoso • Portfolio Narratif & Parcours Technico-Scientifique • Hébergé sur GitHub Pages"
     }
 };
+
+// ============================================================
+// PORTO GEOSPATIAL ANALYSIS
+// FCUP - MSc in Geospatial Engineering
+// Traduções do projeto para EN, PT, ES e FR
+// ============================================================
+
+// INGLÊS
+Object.assign(translations.en, {
+
+    "porto.title": "Porto Geospatial Analysis",
+
+    "porto.desc": "Integrated geospatial analysis of Porto using Python, GeoPandas, Rasterio and high-resolution Digital Terrain Models. Includes vector and raster clipping, spatial statistics and thematic cartography.",
+
+    "porto.github": "View Project on GitHub ↗"
+
+});
+
+
+// PORTUGUÊS
+Object.assign(translations.pt, {
+
+    "porto.title": "Análise Geoespacial do Porto",
+
+    "porto.desc": "Análise geoespacial integrada do Porto utilizando Python, GeoPandas, Rasterio e Modelos Digitais do Terreno de alta resolução. Inclui recorte vetorial e raster, estatísticas espaciais e cartografia temática.",
+
+    "porto.github": "Ver Projeto no GitHub ↗"
+
+});
+
+
+// ESPANHOL
+Object.assign(translations.es, {
+
+    "porto.title": "Análisis Geoespacial de Oporto",
+
+    "porto.desc": "Análisis geoespacial integrado de Oporto utilizando Python, GeoPandas, Rasterio y Modelos Digitales del Terreno de alta resolución. Incluye recorte vectorial y ráster, estadísticas espaciales y cartografía temática.",
+
+    "porto.github": "Ver Proyecto en GitHub ↗"
+
+});
+
+
+// FRANCÊS
+Object.assign(translations.fr, {
+
+    "porto.title": "Analyse Géospatiale de Porto",
+
+    "porto.desc": "Analyse géospatiale intégrée de Porto utilisant Python, GeoPandas, Rasterio et des Modèles Numériques de Terrain à haute résolution. Comprend le découpage vectoriel et raster, les statistiques spatiales et la cartographie thématique.",
+
+    "porto.github": "Voir le Projet sur GitHub ↗"
+
+});
+
+// ============================================================
+// FIM DAS TRADUÇÕES DO PROJETO PORTO
+// ============================================================
