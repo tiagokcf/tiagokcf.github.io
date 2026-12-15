@@ -946,3 +946,105 @@ footer {
     }
 
 }
+
+/* =====================================================
+   AJUSTES FINAIS
+   PRODUÇÕES & LABORATÓRIO
+   ===================================================== */
+
+/* Fonte ligeiramente maior nos cartões */
+
+.cert-card {
+    font-size: 0.96rem;
+}
+
+.cert-card h4 {
+    font-size: 1.12rem;
+    line-height: 1.4;
+}
+
+.cert-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+.cert-period {
+    font-size: 0.83rem;
+}
+
+/* Geospatial Wave */
+
+.geospatial-wave-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.geospatial-wave-slogan {
+    color: var(--accent) !important;
+    font-weight: 600;
+    margin: 4px 0 14px !important;
+}
+
+.geospatial-wave-image-link {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin: 12px 0 20px;
+}
+
+.geospatial-wave-logo {
+    display: block;
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 12px;
+    object-fit: contain;
+}
+
+.geospatial-wave-description p {
+    margin-bottom: 14px;
+}
+
+.geospatial-wave-actions {
+    margin-top: auto;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.geospatial-wave-actions .link-pill {
+    display: inline-flex;
+    justify-content: center;
+    text-align: center;
+    padding: 10px 16px;
+    white-space: normal;
+}
+
+/* Melhorar a leitura das listas do Info Building */
+
+.info-building-features {
+    font-size: 0.94rem;
+    line-height: 1.7;
+}
+
+.info-building-features li {
+    margin-bottom: 8px;
+}
+
+/* Manter proporções em ecrãs pequenos */
+
+@media (max-width: 680px) {
+
+    .cert-card {
+        font-size: 0.94rem;
+    }
+
+    .cert-card h4 {
+        font-size: 1.08rem;
+    }
+
+    .geospatial-wave-logo {
+        max-width: 220px;
+    }
+
+}
