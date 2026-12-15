@@ -2404,82 +2404,83 @@
 
     <div class="cert-grid">
 
-        <!-- PROJETO 1: PORTO GEOSPATIAL ANALYSIS -->
+<!-- =====================================================
+     PROJETO 1
+     ANÁLISE GEOESPACIAL DO PORTO
+     ===================================================== -->
 
-        <div class="cert-card">
+<div class="cert-card porto-analysis-card">
 
-            <div class="cert-period" data-i18n="prod1.period">
-                GIS &amp; Code
-            </div>
+    <div class="cert-period" data-i18n="prod1.period">
+        GIS &amp; Code
+    </div>
 
-            <h4 data-i18n="prod1.title">
-                Geoprocessing &amp; Python Repositories
-            </h4>
+    <h4 data-i18n="porto.title">
+        Porto Geospatial Analysis
+    </h4>
 
-            <p data-i18n="prod1.desc">
-                Spatial analysis workflows, cartography, and automation
-                developed in the Master's in Geospatial Engineering (FCUP).
-            </p>
+    <!-- IMAGEM DO PROJETO -->
 
-            <div class="project-highlight">
+    <div class="porto-analysis-image">
 
-                <h4 data-i18n="porto.title">
-                    Porto Geospatial Analysis
-                </h4>
+        <div
+            class="photo-card"
+            onclick="openCardLightbox(this, 'img/Mapa_Final_Porto.png')"
+            data-caption-key="porto.mapCaption"
+            role="button"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCardLightbox(this, 'img/Mapa_Final_Porto.png');}"
+            aria-label="Ampliar mapa geoespacial do Porto"
+        >
 
-                <p data-i18n="porto.desc">
-                    Integrated geospatial analysis of Porto using Python,
-                    GeoPandas, Rasterio and high-resolution Digital Terrain
-                    Models. Includes vector and raster clipping, spatial
-                    statistics and thematic cartography.
-                </p>
+            <img
+                src="img/Mapa_Final_Porto.png"
+                alt="Análise geoespacial do Porto"
+                loading="lazy"
+            >
 
-                <p>
-                    <strong>Python | GeoPandas | Rasterio | GIS</strong>
-                </p>
+        </div>
 
-                <div class="porto-project-preview">
+    </div>
 
-                    <div
-                        class="photo-card"
-                        onclick="openCardLightbox(this, 'img/Mapa_Final_Porto.png')"
-                        data-caption-key="porto.mapCaption"
-                        role="button"
-                        tabindex="0"
-                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCardLightbox(this, 'img/Mapa_Final_Porto.png');}"
-                        aria-label="Ampliar mapa geoespacial do Porto"
-                    >
+    <!-- DESCRIÇÃO -->
 
-                        <img
-                            src="img/Mapa_Final_Porto.png"
-                            alt="Mapa geoespacial do Porto com MDT, edifícios e rede viária"
-                            loading="lazy"
-                            style="display:block;width:100%;height:auto;object-fit:contain;"
-                        >
+    <p class="porto-analysis-description"
+       data-i18n="porto.desc">
 
-                        <div class="photo-caption" data-i18n="porto.mapCaption">
-                            Porto Geospatial Analysis | DTM, Buildings &amp; Road Network
-                        </div>
+        Integrated geospatial analysis of Porto
+        using Python, GeoPandas, Rasterio and
+        Digital Terrain Models, combining
+        spatial processing, raster analysis
+        and thematic cartography.
 
-                    </div>
+    </p>
 
-                </div>
+    <!-- TECNOLOGIAS -->
 
-                <div style="margin-top:16px;">
+    <p class="porto-analysis-technologies">
+        <strong>
+            Python | GeoPandas | Rasterio | QGIS
+        </strong>
+    </p>
 
-                    <a
-                        href="https://github.com/tiagokcf/porto-project-EG4012"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="link-pill"
-                        data-i18n="porto.github"
-                    >
-                        View Project on GitHub ↗
-                    </a>
+    <!-- BOTÃO -->
 
-                </div>
+    <div class="porto-analysis-actions">
 
-            </div>
+        <a
+            href="https://github.com/tiagokcf/porto-project-EG4012"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="link-pill"
+            data-i18n="porto.github"
+        >
+            View Project on GitHub ↗
+        </a>
+
+    </div>
+
+</div>
 
         </div>
 
