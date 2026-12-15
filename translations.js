@@ -947,3 +947,288 @@ translations.fr["porto.mapCaption"] =
 // ============================================================
 // FIM DAS TRADUÇÕES DO PROJETO PORTO
 // ============================================================
+
+// ============================================================
+// PORTFÓLIO TIAGO CARDOSO
+// TRADUÇÕES DOS NOVOS PROJETOS
+//
+// Idiomas: EN, PT, ES, FR
+// Português: Portugal
+// ============================================================
+
+
+// ============================================================
+// INGLÊS
+// ============================================================
+
+Object.assign(translations.en, {
+
+    // GEOSPATIAL WAVE
+
+    "wave.period":
+        "Science Communication & Visual Education",
+
+    "wave.title":
+        "Geospatial Wave",
+
+    "wave.slogan":
+        "Mapping the Cosmos",
+
+    "wave.desc1":
+        "An educational science communication project exploring the connections between <strong>Geology, Geodesy, Geospatial Engineering and Astronomy.</strong>",
+
+    "wave.desc2":
+        "Through visual storytelling, scientific illustrations and intuitive explanations, Geospatial Wave transforms complex concepts into accessible learning experiences.",
+
+    "wave.button":
+        "Explore Geospatial Wave on YouTube ↗",
+
+
+    // INFO BUILDING PORTO
+
+    "building.period":
+        "WebGIS & Geospatial Development",
+
+    "building.title":
+        "Info Building Porto",
+
+    "building.status":
+        "Live WebGIS Application",
+
+    "building.desc1":
+        "An interactive geospatial platform designed to make territorial information accessible to non-specialist users.",
+
+    "building.desc2":
+        "The application integrates digital terrain models, spatial analysis and official municipal planning information to support preliminary land assessment in Porto, Portugal.",
+
+    "building.feature1":
+        "Address search and interactive mapping.",
+
+    "building.feature2":
+        "Street maps, aerial imagery and terrain visualization.",
+
+    "building.feature3":
+        "Elevation and terrain slope consultation.",
+
+    "building.feature4":
+        "Integration with Porto's Municipal Master Plan (PDM).",
+
+    "building.feature5":
+        "Preliminary territorial reports available for PDF export.",
+
+    "building.technologies":
+        "<strong>Technologies:</strong> JavaScript, Leaflet, Python, Rasterio, GeoPandas, QGIS, GeoTIFF and OGC WMS.",
+
+    "building.button":
+        "Explore Info Building Porto ↗"
+
+});
+
+
+// ============================================================
+// PORTUGUÊS DE PORTUGAL
+// ============================================================
+
+Object.assign(translations.pt, {
+
+    // GEOSPATIAL WAVE
+
+    "wave.period":
+        "Comunicação Científica & Educação Visual",
+
+    "wave.title":
+        "Geospatial Wave",
+
+    "wave.slogan":
+        "Mapping the Cosmos",
+
+    "wave.desc1":
+        "Um projeto educativo de divulgação científica que explora as ligações entre <strong>Geologia, Geodesia, Engenharia Geoespacial e Astronomia.</strong>",
+
+    "wave.desc2":
+        "Através de narrativas visuais, ilustrações científicas e explicações intuitivas, o Geospatial Wave transforma conceitos complexos em experiências de aprendizagem acessíveis.",
+
+    "wave.button":
+        "Explorar o Geospatial Wave no YouTube ↗",
+
+
+    // INFO BUILDING PORTO
+
+    "building.period":
+        "WebGIS & Desenvolvimento Geoespacial",
+
+    "building.title":
+        "Info Building Porto",
+
+    "building.status":
+        "Aplicação WebGIS disponível online",
+
+    "building.desc1":
+        "Uma plataforma geoespacial interativa desenvolvida para tornar a informação territorial acessível a utilizadores sem formação técnica especializada.",
+
+    "building.desc2":
+        "A aplicação integra modelos digitais do terreno, análises espaciais e informação oficial de ordenamento municipal para apoiar a avaliação preliminar de terrenos no Porto.",
+
+    "building.feature1":
+        "Pesquisa por morada e navegação cartográfica interativa.",
+
+    "building.feature2":
+        "Mapas de ruas, imagens aéreas e visualização do relevo.",
+
+    "building.feature3":
+        "Consulta de altitude e declive do terreno.",
+
+    "building.feature4":
+        "Integração com o Plano Diretor Municipal (PDM) do Porto.",
+
+    "building.feature5":
+        "Relatórios territoriais preliminares com exportação para PDF.",
+
+    "building.technologies":
+        "<strong>Tecnologias:</strong> JavaScript, Leaflet, Python, Rasterio, GeoPandas, QGIS, GeoTIFF e OGC WMS.",
+
+    "building.button":
+        "Explorar o Info Building Porto ↗"
+
+});
+
+
+// ============================================================
+// ESPANHOL
+// ============================================================
+
+Object.assign(translations.es, {
+
+    // GEOSPATIAL WAVE
+
+    "wave.period":
+        "Comunicación Científica y Educación Visual",
+
+    "wave.title":
+        "Geospatial Wave",
+
+    "wave.slogan":
+        "Mapping the Cosmos",
+
+    "wave.desc1":
+        "Un proyecto educativo de divulgación científica que explora las conexiones entre <strong>Geología, Geodesia, Ingeniería Geoespacial y Astronomía.</strong>",
+
+    "wave.desc2":
+        "A través de narrativas visuales, ilustraciones científicas y explicaciones intuitivas, Geospatial Wave transforma conceptos complejos en experiencias de aprendizaje accesibles.",
+
+    "wave.button":
+        "Explorar Geospatial Wave en YouTube ↗",
+
+
+    // INFO BUILDING PORTO
+
+    "building.period":
+        "WebGIS y Desarrollo Geoespacial",
+
+    "building.title":
+        "Info Building Porto",
+
+    "building.status":
+        "Aplicación WebGIS disponible online",
+
+    "building.desc1":
+        "Una plataforma geoespacial interactiva diseñada para facilitar el acceso a la información territorial a usuarios sin formación técnica especializada.",
+
+    "building.desc2":
+        "La aplicación integra modelos digitales del terreno, análisis espaciales e información oficial de planificación municipal para apoyar la evaluación preliminar de terrenos en Oporto, Portugal.",
+
+    "building.feature1":
+        "Búsqueda por dirección y navegación cartográfica interactiva.",
+
+    "building.feature2":
+        "Mapas de calles, imágenes aéreas y visualización del relieve.",
+
+    "building.feature3":
+        "Consulta de altitud y pendiente del terreno.",
+
+    "building.feature4":
+        "Integración con el Plan Director Municipal (PDM) de Oporto.",
+
+    "building.feature5":
+        "Informes territoriales preliminares con exportación a PDF.",
+
+    "building.technologies":
+        "<strong>Tecnologías:</strong> JavaScript, Leaflet, Python, Rasterio, GeoPandas, QGIS, GeoTIFF y OGC WMS.",
+
+    "building.button":
+        "Explorar Info Building Porto ↗"
+
+});
+
+
+// ============================================================
+// FRANCÊS
+// ============================================================
+
+Object.assign(translations.fr, {
+
+    // GEOSPATIAL WAVE
+
+    "wave.period":
+        "Communication Scientifique & Éducation Visuelle",
+
+    "wave.title":
+        "Geospatial Wave",
+
+    "wave.slogan":
+        "Mapping the Cosmos",
+
+    "wave.desc1":
+        "Un projet éducatif de vulgarisation scientifique qui explore les liens entre <strong>Géologie, Géodésie, Ingénierie Géospatiale et Astronomie.</strong>",
+
+    "wave.desc2":
+        "À travers des récits visuels, des illustrations scientifiques et des explications intuitives, Geospatial Wave transforme des concepts complexes en expériences d'apprentissage accessibles.",
+
+    "wave.button":
+        "Découvrir Geospatial Wave sur YouTube ↗",
+
+
+    // INFO BUILDING PORTO
+
+    "building.period":
+        "WebGIS & Développement Géospatial",
+
+    "building.title":
+        "Info Building Porto",
+
+    "building.status":
+        "Application WebGIS accessible en ligne",
+
+    "building.desc1":
+        "Une plateforme géospatiale interactive conçue pour rendre l'information territoriale accessible aux utilisateurs sans formation technique spécialisée.",
+
+    "building.desc2":
+        "L'application intègre des modèles numériques de terrain, des analyses spatiales et des données officielles de planification municipale pour accompagner l'évaluation préliminaire des terrains à Porto, au Portugal.",
+
+    "building.feature1":
+        "Recherche d'adresses et navigation cartographique interactive.",
+
+    "building.feature2":
+        "Cartes routières, images aériennes et visualisation du relief.",
+
+    "building.feature3":
+        "Consultation de l'altitude et de la pente du terrain.",
+
+    "building.feature4":
+        "Intégration avec le Plan Directeur Municipal (PDM) de Porto.",
+
+    "building.feature5":
+        "Rapports territoriaux préliminaires exportables au format PDF.",
+
+    "building.technologies":
+        "<strong>Technologies :</strong> JavaScript, Leaflet, Python, Rasterio, GeoPandas, QGIS, GeoTIFF et OGC WMS.",
+
+    "building.button":
+        "Découvrir Info Building Porto ↗"
+
+});
+
+
+// ============================================================
+// FIM DAS TRADUÇÕES DOS NOVOS PROJETOS
+// ============================================================
