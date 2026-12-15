@@ -2267,163 +2267,10 @@
 
     <div class="cert-grid">
 
-        <!-- =================================================
-             PROJETO 1
-             GEOPROCESSAMENTO E PYTHON
-             ================================================= -->
-
-        <div class="cert-card">
-
-            <div class="cert-period" data-i18n="prod1.period">
-                GIS &amp; Code
-            </div>
-
-            <h4 data-i18n="prod1.title">
-                Geoprocessing &amp; Python Repositories
-            </h4>
-
-            <p data-i18n="prod1.desc">
-                Spatial analysis workflows, cartography, and
-                automation developed in the Master's in
-                Geospatial Engineering (FCUP).
-            </p>
-
-            <div class="project-highlight">
-
-                <h4 data-i18n="porto.title">
-                    Porto Geospatial Analysis
-                </h4>
-
-                <p data-i18n="porto.desc">
-                    Integrated geospatial analysis of Porto using
-                    Python, GeoPandas, Rasterio and high-resolution
-                    Digital Terrain Models. Includes vector and
-                    raster clipping, spatial statistics and
-                    thematic cartography.
-                </p>
-
-                <p>
-                    <strong>
-                        Python | GeoPandas | Rasterio | GIS
-                    </strong>
-                </p>
-
-
-                <!-- MINIATURA CORRIGIDA DO MAPA -->
-
-                <div class="porto-project-preview">
-
-                    <div
-                        class="photo-card"
-                        onclick="openCardLightbox(this, 'img/Mapa_Final_Porto.png')"
-                        data-caption-key="porto.mapCaption"
-                        role="button"
-                        tabindex="0"
-                        onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openCardLightbox(this, 'img/Mapa_Final_Porto.png');}"
-                        aria-label="Ampliar mapa geoespacial do Porto"
-                    >
-
-                        <img
-                            src="img/Mapa_Final_Porto.png"
-                            alt="Mapa geoespacial do Porto com MDT, edifícios e rede viária"
-                            loading="lazy"
-                        >
-
-                        <div
-                            class="photo-caption"
-                            data-i18n="porto.mapCaption"
-                        >
-                            Porto Geospatial Analysis |
-                            DTM, Buildings &amp; Road Network
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <a
-                    href="https://github.com/tiagokcf/porto-project-EG4012"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="link-pill"
-                    data-i18n="porto.github"
-                >
-                    View Project on GitHub ↗
-                </a>
-
-            </div>
-
-        </div>
-
-
-    <!-- GEOSPATIAL WAVE -->
-
-<div class="cert-card geospatial-wave-card">
-
-    <div class="cert-period" data-i18n="wave.period">
-        Science Communication &amp; Visual Education
-    </div>
-
-    <h4 data-i18n="wave.title">
-        Geospatial Wave
-    </h4>
-
-    <p class="geospatial-wave-slogan"
-       data-i18n="wave.slogan">
-        Mapping the Cosmos
-    </p>
-
-    <a
-        href="https://www.youtube.com/@GeospatialWave"
-        target="_blank"
-        rel="noopener noreferrer"
-        class="geospatial-wave-image-link"
-        aria-label="Geospatial Wave on YouTube"
-    >
-        <img
-            src="img/Logo%20Geospatial%20Wave.jpg"
-            alt="Geospatial Wave — Mapping the Cosmos"
-            class="geospatial-wave-logo"
-            loading="lazy"
-        >
-    </a>
-
-    <div class="geospatial-wave-description">
-
-        <p data-i18n="wave.desc1">
-            An educational science communication project
-            exploring the connections between
-            <strong>Geology, Geodesy, Geospatial Engineering
-            and Astronomy.</strong>
-        </p>
-
-        <p data-i18n="wave.desc2">
-            Through visual storytelling, scientific
-            illustrations and intuitive explanations,
-            Geospatial Wave transforms complex concepts
-            into accessible learning experiences.
-        </p>
-
-  </div>
-
-</div>
-
-    <div class="geospatial-wave-actions">
-
-        <a
-            href="https://www.youtube.com/@GeospatialWave"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="link-pill"
-            data-i18n="wave.button"
-        >
-            Explore Geospatial Wave on YouTube ↗
-        </a>
-
-    </div>
-
-        <!-- INFO BUILDING PORTO -->
+<!-- =====================================================
+     INFO BUILDING PORTO
+     PLATAFORMA WEBGIS INTERATIVA
+     ===================================================== -->
 
 <div class="cert-card info-building-card">
 
@@ -2439,20 +2286,28 @@
         Live WebGIS Application
     </span>
 
-    <p class="info-building-description"
-       data-i18n="building.desc1">
+    <!-- DESCRIÇÃO DO PROJETO -->
+
+    <p
+        class="info-building-description"
+        data-i18n="building.desc1"
+    >
         An interactive geospatial platform designed
         to make territorial information accessible
         to non-specialist users.
     </p>
 
-    <p class="info-building-description"
-       data-i18n="building.desc2">
+    <p
+        class="info-building-description"
+        data-i18n="building.desc2"
+    >
         The application integrates digital terrain models,
         spatial analysis and official municipal planning
         information to support preliminary land assessment
         in Porto, Portugal.
     </p>
+
+    <!-- FUNCIONALIDADES -->
 
     <ul class="info-building-features">
 
@@ -2478,12 +2333,18 @@
 
     </ul>
 
-    <p class="info-building-description"
-       data-i18n="building.technologies">
+    <!-- TECNOLOGIAS -->
+
+    <p
+        class="info-building-description"
+        data-i18n="building.technologies"
+    >
         <strong>Technologies:</strong>
         JavaScript, Leaflet, Python, Rasterio,
         GeoPandas, QGIS, GeoTIFF and OGC WMS.
     </p>
+
+    <!-- BOTÃO DE ACESSO -->
 
     <div class="info-building-actions">
 
@@ -2493,6 +2354,7 @@
             rel="noopener noreferrer"
             class="link-pill"
             data-i18n="building.button"
+            aria-label="Explore Info Building Porto"
         >
             Explore Info Building Porto ↗
         </a>
