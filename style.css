@@ -1,16 +1,28 @@
+/* ============================================================
+   PORTFÓLIO TIAGO CARDOSO
+   STYLE.CSS CONSOLIDADO
+   ============================================================ */
+
+/* 1. CORES E VARIÁVEIS */
+
 :root {
     --bg-main: #070b14;
     --bg-card: #0f172a;
     --bg-card-hover: #162038;
     --bg-evidence: #09101f;
+
     --accent: #38bdf8;
     --accent-soft: rgba(56, 189, 248, 0.14);
     --accent-warm: #f59e0b;
+
     --text-primary: #f1f5f9;
     --text-secondary: #cbd5e1;
     --text-muted: #94a3b8;
+
     --border: #1e293b;
 }
+
+/* 2. CONFIGURAÇÃO GLOBAL */
 
 * {
     box-sizing: border-box;
@@ -18,32 +30,60 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: 84px;
+    scroll-padding-top: 100px;
 }
 
 body {
-    background: radial-gradient(circle at top right, #0f1d36 0%, var(--bg-main) 55%);
-    color: var(--text-primary);
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     margin: 0;
     padding: 0;
+
+    background: radial-gradient(
+        circle at top right,
+        #0f1d36 0%,
+        var(--bg-main) 55%
+    );
+
+    color: var(--text-primary);
+
+    font-family:
+        "Segoe UI",
+        system-ui,
+        -apple-system,
+        sans-serif;
+
     line-height: 1.72;
 }
 
-.wrapper {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 96px 20px 84px;
+a {
+    overflow-wrap: anywhere;
 }
 
-/* HERO / MANIFESTO */
+/* 3. LARGURA GERAL */
+
+.wrapper {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 96px 32px 84px;
+}
+
+/* 4. APRESENTAÇÃO INICIAL */
+
 .hero {
-    background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(9, 14, 28, 0.96));
+    background: linear-gradient(
+        145deg,
+        rgba(15, 23, 42, 0.96),
+        rgba(9, 14, 28, 0.96)
+    );
+
     border: 1px solid var(--border);
     border-left: 5px solid var(--accent);
     border-radius: 14px;
+
     padding: 38px 34px;
+
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+
     margin-bottom: 24px;
 }
 
@@ -57,13 +97,19 @@ body {
 .profile-avatar {
     width: 112px;
     height: 112px;
+
     border-radius: 50%;
+
     object-fit: cover;
     object-position: center top;
+
     border: 3px solid var(--accent);
+
     box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+
     flex-shrink: 0;
     cursor: pointer;
+
     transition: transform 0.25s ease;
 }
 
@@ -73,17 +119,22 @@ body {
 
 .hero-header-info {
     flex: 1;
+    min-width: 0;
 }
 
 .eyebrow {
     display: inline-block;
+
     font-size: 0.78rem;
     letter-spacing: 1.5px;
     text-transform: uppercase;
+
     color: var(--accent);
     background: var(--accent-soft);
+
     padding: 6px 14px;
     border-radius: 999px;
+
     font-weight: 700;
     margin-bottom: 12px;
 }
@@ -98,7 +149,7 @@ body {
 .hero .lead {
     font-size: 1.05rem;
     color: var(--text-secondary);
-    margin: 0 0 14px 0;
+    margin: 0 0 14px;
 }
 
 .hero-links {
@@ -106,9 +157,12 @@ body {
     flex-wrap: wrap;
     gap: 12px;
     align-items: center;
+
     padding-top: 16px;
     margin-top: 18px;
+
     border-top: 1px solid var(--border);
+
     font-size: 0.92rem;
     color: var(--text-muted);
 }
@@ -123,30 +177,38 @@ body {
     text-decoration: underline;
 }
 
-/* BARRA DE NAVEGAÇÃO, IDIOMAS E CONTROLOS FIXA NO TOPO */
+/* 5. BARRA DE NAVEGAÇÃO */
+
 .controls-bar {
     display: flex;
     align-items: center;
+
     padding: 12px 20px;
+
     background: rgba(9, 14, 28, 0.94);
+
     border-bottom: 1px solid var(--border);
+
     box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+
     position: fixed;
     top: 0;
     left: 0;
     right: 0;
+
     width: 100%;
     z-index: 500;
+
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
 }
 
 .controls-bar-inner {
-    max-width: 1140px;
+    max-width: 1440px;
     width: 100%;
     margin: 0 auto;
+
     display: flex;
-    flex-wrap: nowrap;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
@@ -154,9 +216,9 @@ body {
 
 .nav-anchors {
     display: flex;
-    flex-wrap: nowrap;
     align-items: center;
     gap: 16px;
+
     font-size: 0.85rem;
     white-space: nowrap;
 }
@@ -173,9 +235,9 @@ body {
 
 .controls-right {
     display: flex;
-    flex-wrap: nowrap;
     align-items: center;
     gap: 10px;
+
     white-space: nowrap;
     flex-shrink: 0;
 }
@@ -183,20 +245,27 @@ body {
 .lang-group {
     display: flex;
     gap: 4px;
+
     background: #09101f;
+
     padding: 4px;
     border-radius: 8px;
-    border: 1px solid #1e293b;
+
+    border: 1px solid var(--border);
 }
 
 button.lang-btn {
     background: transparent;
     color: var(--text-muted);
+
     border: none;
+
     padding: 5px 9px;
     border-radius: 6px;
+
     font-size: 0.78rem;
     font-weight: 700;
+
     cursor: pointer;
     transition: all 0.2s ease;
 }
@@ -218,13 +287,18 @@ button.lang-btn.active {
 button.ctrl-btn {
     background: #1e293b;
     color: var(--text-primary);
+
     border: 1px solid #334155;
+
     padding: 7px 12px;
     border-radius: 8px;
+
     font-size: 0.81rem;
     font-weight: 600;
+
     cursor: pointer;
     white-space: nowrap;
+
     transition: all 0.2s ease;
 }
 
@@ -234,8 +308,10 @@ button.ctrl-btn:hover {
     border-color: var(--accent);
 }
 
-/* CABEÇALHOS DE SECÇÃO */
+/* 6. CABEÇALHOS DAS SECÇÕES */
+
 .section-header {
+    width: 100%;
     margin: 46px 0 20px;
 }
 
@@ -243,37 +319,50 @@ button.ctrl-btn:hover {
     font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 1.5px;
+
     color: var(--accent-warm);
     font-weight: 700;
 }
 
 .section-title {
-    font-size: 1.5rem;
+    font-size: 1.6rem;
     margin: 4px 0 6px;
     color: #ffffff;
 }
 
 .section-desc {
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--text-muted);
     margin: 0;
 }
 
-/* TIMELINE & ACCORDION CARDS */
+/* 7. TRAJETÓRIA PROFISSIONAL */
+
 .timeline {
     position: relative;
+
+    width: calc(100% - 14px);
+
     border-left: 2px solid var(--border);
+
     margin-left: 14px;
     padding-left: 26px;
 }
 
 .card-item {
     position: relative;
+
+    width: 100%;
+    min-width: 0;
+
     background: var(--bg-card);
+
     border: 1px solid var(--border);
     border-radius: 12px;
+
     margin-bottom: 16px;
     overflow: hidden;
+
     transition: border-color 0.25s ease;
 }
 
@@ -282,29 +371,38 @@ button.ctrl-btn:hover {
 }
 
 .timeline .card-item::before {
-    content: '';
+    content: "";
+
     position: absolute;
+
     left: -33px;
     top: 24px;
+
     width: 12px;
     height: 12px;
+
     border-radius: 50%;
     background: var(--accent);
+
     box-shadow: 0 0 0 4px var(--bg-main);
 }
 
 .card-item.highlight-node::before {
     background: var(--accent-warm);
+
     box-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
 }
 
 .card-header {
     padding: 19px 22px;
+
     cursor: pointer;
+
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     gap: 16px;
+
     user-select: none;
 }
 
@@ -316,8 +414,10 @@ button.ctrl-btn:hover {
     font-size: 0.76rem;
     text-transform: uppercase;
     letter-spacing: 1px;
+
     color: var(--accent);
     font-weight: 700;
+
     margin-bottom: 4px;
 }
 
@@ -326,14 +426,16 @@ button.ctrl-btn:hover {
 }
 
 .card-title {
-    font-size: 1.14rem;
+    font-size: 1.18rem;
     font-weight: 700;
+
     color: #ffffff;
-    margin: 0 0 3px 0;
+
+    margin: 0 0 3px;
 }
 
 .card-subtitle {
-    font-size: 0.92rem;
+    font-size: 0.94rem;
     color: var(--text-muted);
 }
 
@@ -347,16 +449,20 @@ button.ctrl-btn:hover {
 .period-badge {
     font-size: 0.82rem;
     font-weight: 600;
+
     color: var(--text-secondary);
     background: #1e293b;
+
     padding: 4px 11px;
     border-radius: 999px;
+
     white-space: nowrap;
 }
 
 .arrow {
     color: var(--accent);
     font-size: 0.92rem;
+
     transition: transform 0.25s ease;
 }
 
@@ -366,8 +472,11 @@ button.ctrl-btn:hover {
 
 .card-body {
     display: none;
+
     padding: 0 22px 24px;
+
     border-top: 1px solid var(--border);
+
     background: rgba(9, 14, 28, 0.62);
 }
 
@@ -377,31 +486,36 @@ button.ctrl-btn:hover {
 
 .story-text {
     color: var(--text-secondary);
-    font-size: 0.96rem;
+    font-size: 1rem;
     margin-top: 18px;
 }
 
 .story-text p {
-    margin: 0 0 14px 0;
+    margin: 0 0 14px;
 }
 
 .sub-list {
-    margin: 10px 0 16px 0;
+    margin: 10px 0 16px;
     padding-left: 20px;
+
     color: var(--text-secondary);
-    font-size: 0.94rem;
+    font-size: 0.96rem;
 }
 
 .sub-list li {
     margin-bottom: 8px;
 }
 
-/* CAIXA DE GALERIA & LINKS */
+/* 8. GALERIAS E LIGAÇÕES */
+
 .evidence-box {
     margin-top: 18px;
+
     background: var(--bg-evidence);
-    border: 1px solid #1e293b;
+
+    border: 1px solid var(--border);
     border-left: 3px solid var(--accent);
+
     border-radius: 10px;
     padding: 15px 17px;
 }
@@ -410,8 +524,10 @@ button.ctrl-btn:hover {
     font-size: 0.8rem;
     text-transform: uppercase;
     letter-spacing: 0.9px;
+
     color: var(--accent);
     font-weight: 700;
+
     margin-bottom: 10px;
 }
 
@@ -419,21 +535,34 @@ button.ctrl-btn:hover {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
+
     margin: 10px 0 14px;
 }
 
 .link-pill {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 6px;
-    font-size: 0.82rem;
+
+    max-width: 100%;
+
+    font-size: 0.86rem;
     color: var(--accent);
+
     background: rgba(56, 189, 248, 0.08);
+
     border: 1px solid rgba(56, 189, 248, 0.25);
-    padding: 5px 11px;
+
+    padding: 7px 12px;
     border-radius: 999px;
+
     text-decoration: none;
     font-weight: 600;
+
+    text-align: center;
+    white-space: normal;
+
     transition: all 0.2s ease;
 }
 
@@ -445,17 +574,24 @@ button.ctrl-btn:hover {
 .photo-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    gap: 16px;
     margin-top: 12px;
 }
 
 .photo-card {
-    background: #0f172a;
-    border: 1px solid #1e293b;
+    min-width: 0;
+
+    background: var(--bg-card);
+
+    border: 1px solid var(--border);
     border-radius: 8px;
+
     overflow: hidden;
     cursor: pointer;
-    transition: transform 0.2s ease, border-color 0.2s ease;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease;
 }
 
 .photo-card:hover {
@@ -464,85 +600,134 @@ button.ctrl-btn:hover {
 }
 
 .photo-card img {
-    width: 100%;
-    height: 138px;
-    object-fit: cover;
     display: block;
+
+    width: 100%;
+    height: 170px;
+
+    object-fit: cover;
 }
 
 .photo-caption {
-    padding: 8px 10px;
-    font-size: 0.79rem;
+    padding: 10px 12px;
+
+    font-size: 0.85rem;
     color: var(--text-secondary);
-    line-height: 1.4;
+
+    line-height: 1.5;
 }
+
+/* 9. ELEMENTOS AUXILIARES */
 
 .slot-wip {
     background: rgba(15, 23, 42, 0.65);
+
     border: 1px dashed #334155;
     border-radius: 8px;
+
     min-height: 185px;
+
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
+
     text-align: center;
     padding: 14px;
+
     cursor: default;
 }
 
 .construction-badge {
     display: inline-block;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    font-family:
+        ui-monospace,
+        SFMono-Regular,
+        Menlo,
+        monospace;
+
     font-size: 0.76rem;
     font-weight: 700;
+
     color: var(--accent-warm);
+
     background: rgba(245, 158, 11, 0.14);
+
     border: 1px solid rgba(245, 158, 11, 0.35);
+
     padding: 4px 10px;
     border-radius: 6px;
+
     margin-top: 6px;
 }
 
-/* CERTIFICAÇÕES EXPANSÍVEIS & PRODUÇÕES */
+/* 10. CERTIFICAÇÕES E PROJETOS */
+
 .cert-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 14px;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 20px;
     margin-top: 16px;
+
+    width: 100%;
+    align-items: stretch;
+}
+
+.cert-card,
+details.cert-box {
+    width: 100%;
+    min-width: 0;
 }
 
 .cert-card {
     background: var(--bg-card);
+
     border: 1px solid var(--border);
     border-radius: 10px;
-    padding: 16px 18px;
+
+    padding: 20px 22px;
 }
 
 .cert-period {
-    font-size: 0.78rem;
+    font-size: 0.83rem;
     color: var(--accent);
+
     font-weight: 700;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
 }
 
 .cert-card h4 {
-    margin: 0 0 6px 0;
-    font-size: 0.98rem;
+    margin: 0 0 10px;
+
+    font-size: 1.12rem;
+    line-height: 1.4;
+
     color: #ffffff;
 }
 
 .cert-card p {
-    margin: 0;
-    font-size: 0.88rem;
+    margin: 0 0 14px;
+
+    font-size: 0.95rem;
+    line-height: 1.7;
+
     color: var(--text-muted);
 }
 
+/* 11. CERTIFICAÇÕES EXPANSÍVEIS */
+
 details.cert-box {
     background: var(--bg-card);
+
     border: 1px solid var(--border);
     border-radius: 10px;
-    transition: border-color 0.2s ease, background 0.2s ease;
+
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
 }
 
 details.cert-box:hover {
@@ -557,6 +742,7 @@ details.cert-box[open] {
 details.cert-box summary {
     list-style: none;
     cursor: pointer;
+
     padding: 16px 18px;
     user-select: none;
 }
@@ -569,6 +755,7 @@ details.cert-box summary::-webkit-details-marker {
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     gap: 10px;
     margin-bottom: 6px;
 }
@@ -582,11 +769,16 @@ details.cert-box summary::-webkit-details-marker {
 .cert-toggle-hint {
     font-size: 0.75rem;
     font-weight: 700;
+
     color: var(--text-muted);
+
     background: rgba(15, 23, 42, 0.85);
+
     border: 1px solid #334155;
+
     padding: 2px 8px;
     border-radius: 999px;
+
     white-space: nowrap;
 }
 
@@ -596,37 +788,43 @@ details.cert-box[open] .cert-toggle-hint {
 }
 
 details.cert-box summary h4 {
-    margin: 0 0 6px 0;
-    font-size: 0.98rem;
+    margin: 0 0 6px;
+
+    font-size: 1rem;
     color: #ffffff;
     line-height: 1.35;
 }
 
 .cert-pitch {
     margin: 0;
-    font-size: 0.88rem;
+
+    font-size: 0.9rem;
     color: var(--text-secondary);
-    line-height: 1.5;
+
+    line-height: 1.55;
 }
 
 .cert-details-panel {
     padding: 12px 18px 16px;
+
     border-top: 1px solid var(--border);
+
     background: rgba(9, 14, 28, 0.65);
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-    font-size: 0.85rem;
+
+    border-radius: 0 0 10px 10px;
+
+    font-size: 0.9rem;
     color: var(--text-secondary);
 }
 
 .cert-meta-list {
     list-style: none;
-    margin: 0 0 10px 0;
+    margin: 0 0 10px;
     padding: 0;
 }
 
 .cert-meta-list li {
-    margin-bottom: 5px;
+    margin-bottom: 6px;
     color: var(--text-secondary);
 }
 
@@ -637,342 +835,43 @@ details.cert-box summary h4 {
 .cert-relevance {
     margin: 0;
     color: var(--text-muted);
-    line-height: 1.55;
+    line-height: 1.6;
 }
 
-/* LIGHTBOX */
-.lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    background: rgba(2, 6, 23, 0.92);
-    z-index: 999;
-    justify-content: center;
-    align-items: center;
-    padding: 24px;
-}
+/* 12. PROJETO ACADÉMICO DO PORTO */
 
-.lightbox.active {
-    display: flex;
-}
-
-.lightbox-content {
-    max-width: 920px;
-    width: 100%;
-    text-align: center;
-}
-
-.lightbox-content img {
-    max-width: 100%;
-    max-height: 78vh;
-    border-radius: 10px;
-    border: 1px solid #334155;
-}
-
-.lightbox-caption {
-    margin-top: 12px;
-    color: var(--text-secondary);
-    font-size: 0.92rem;
-}
-
-.lightbox-close {
-    position: fixed;
-    top: 20px;
-    right: 26px;
-    background: #1e293b;
-    color: #fff;
-    border: 1px solid #475569;
-    border-radius: 8px;
-    padding: 8px 14px;
-    font-size: 0.9rem;
-    cursor: pointer;
-    font-weight: 700;
-}
-
-footer {
-    margin-top: 60px;
-    padding-top: 22px;
-    border-top: 1px solid var(--border);
-    text-align: center;
-    font-size: 0.88rem;
-    color: var(--text-muted);
-}
-
-@media (max-width: 920px) {
-    .controls-bar {
-        padding: 8px 14px;
-    }
-    .controls-bar-inner {
-        flex-wrap: wrap;
-        gap: 8px;
-    }
-    .nav-anchors {
-        width: 100%;
-        overflow-x: auto;
-        gap: 14px;
-        scrollbar-width: none;
-    }
-    .nav-anchors::-webkit-scrollbar {
-        display: none;
-    }
-    .controls-right {
-        width: 100%;
-        justify-content: space-between;
-    }
-    .wrapper {
-        padding-top: 96px;
-    }
-}
-
-@media (max-width: 760px) {
-    .photo-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-@media (max-width: 680px) {
-    html {
-        scroll-padding-top: 80px;
-    }
-    .wrapper {
-        padding-top: 86px;
-    }
-    .hero {
-        padding: 24px 18px;
-    }
-    .hero-top {
-        flex-direction: column;
-        text-align: center;
-    }
-    .hero h1 {
-        font-size: 1.85rem;
-    }
-    .card-header {
-        flex-direction: column;
-    }
-    .card-meta {
-        width: 100%;
-        justify-content: space-between;
-    }
-    .controls-bar {
-        padding: 7px 12px;
-    }
-    .controls-bar-inner {
-        gap: 6px;
-    }
-    .nav-anchors {
-        width: 100%;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        white-space: nowrap;
-        gap: 12px;
-        font-size: 0.78rem;
-        padding-bottom: 2px;
-        scrollbar-width: none;
-    }
-    .nav-anchors::-webkit-scrollbar {
-        display: none;
-    }
-    .controls-right {
-        width: 100%;
-        justify-content: space-between;
-        gap: 6px;
-    }
-    .lang-group {
-        padding: 2px;
-        gap: 2px;
-    }
-    button.lang-btn {
-        padding: 3px 7px;
-        font-size: 0.72rem;
-    }
-    .btn-group {
-        gap: 5px;
-    }
-    button.ctrl-btn {
-        padding: 4px 8px;
-        font-size: 0.73rem;
-    }
-}
-
-/* ============================================================
-   PORTFÓLIO TIAGO CARDOSO
-   AJUSTE GLOBAL DE LARGURA E RESPONSIVIDADE
-   ============================================================ */
-
-
-/* 1. LARGURA GERAL DO WEBSITE */
-
-.wrapper {
-    width: 100%;
-    max-width: 1440px;
-    margin-left: auto;
-    margin-right: auto;
-    padding: 96px 32px 84px;
-}
-
-
-/* 2. BARRA DE NAVEGAÇÃO */
-
-.controls-bar-inner {
-    max-width: 1440px;
-}
-
-
-/* 3. SECÇÕES PRINCIPAIS */
-
-.section-header {
-    width: 100%;
-    max-width: 100%;
-}
-
-
-/* 4. TRAJETÓRIA PROFISSIONAL */
-
-.timeline {
-    width: calc(100% - 14px);
-}
-
-.card-item {
+.project-highlight {
     width: 100%;
     min-width: 0;
 }
-
-
-/* 5. CERTIFICAÇÕES E PROJETOS */
-
-.cert-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        3,
-        minmax(0, 1fr)
-    );
-    gap: 20px;
-    width: 100%;
-    align-items: stretch;
-}
-
-.cert-card,
-.cert-box {
-    width: 100%;
-    min-width: 0;
-}
-
-
-/* 6. GALERIAS DE IMAGENS */
-
-.photo-grid {
-    display: grid;
-    grid-template-columns: repeat(
-        3,
-        minmax(0, 1fr)
-    );
-    gap: 16px;
-}
-
-
-/* 7. MINIATURA DO PROJETO PORTO */
 
 .porto-project-preview {
     width: 100%;
-    max-width: 100%;
+    margin: 16px 0;
 }
 
 .porto-project-preview .photo-card {
+    display: block;
     width: 100%;
     max-width: 100%;
 }
 
-.porto-project-preview img {
+.porto-project-preview img,
+.porto-project-preview .photo-card img {
     display: block;
+
     width: 100%;
     height: auto;
+
     object-fit: contain;
 }
 
-
-/* 8. TABLETS */
-
-@media (max-width: 1000px) {
-
-    .wrapper {
-        padding-left: 24px;
-        padding-right: 24px;
-    }
-
-    .cert-grid {
-        grid-template-columns: repeat(
-            2,
-            minmax(0, 1fr)
-        );
-        gap: 16px;
-    }
-
+.porto-project-preview .photo-caption {
+    width: 100%;
+    overflow-wrap: anywhere;
 }
 
-
-/* 9. TELEMÓVEIS */
-
-@media (max-width: 680px) {
-
-    .wrapper {
-        padding: 96px 16px 60px;
-    }
-
-    .cert-grid {
-        grid-template-columns: 1fr;
-        gap: 14px;
-    }
-
-    .photo-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .hero {
-        padding: 24px 18px;
-    }
-
-    .timeline {
-        margin-left: 8px;
-        padding-left: 18px;
-    }
-
-    .card-header {
-        padding: 16px;
-    }
-
-    .card-body {
-        padding: 0 16px 20px;
-    }
-
-}
-
-/* =====================================================
-   AJUSTES FINAIS
-   PRODUÇÕES & LABORATÓRIO
-   ===================================================== */
-
-/* Fonte ligeiramente maior nos cartões */
-
-.cert-card {
-    font-size: 0.96rem;
-}
-
-.cert-card h4 {
-    font-size: 1.12rem;
-    line-height: 1.4;
-}
-
-.cert-card p {
-    font-size: 0.95rem;
-    line-height: 1.7;
-}
-
-.cert-period {
-    font-size: 0.83rem;
-}
-
-/* Geospatial Wave */
+/* 13. GEOSPATIAL WAVE */
 
 .geospatial-wave-card {
     display: flex;
@@ -982,22 +881,27 @@ footer {
 .geospatial-wave-slogan {
     color: var(--accent) !important;
     font-weight: 600;
+
     margin: 4px 0 14px !important;
 }
 
 .geospatial-wave-image-link {
     display: block;
     width: 100%;
+
     text-align: center;
     margin: 12px 0 20px;
 }
 
 .geospatial-wave-logo {
     display: block;
+
     width: 100%;
     max-width: 250px;
     height: auto;
+
     margin: 0 auto;
+
     border-radius: 12px;
     object-fit: contain;
 }
@@ -1013,57 +917,84 @@ footer {
 }
 
 .geospatial-wave-actions .link-pill {
-    display: inline-flex;
-    justify-content: center;
-    text-align: center;
     padding: 10px 16px;
-    white-space: normal;
 }
 
-/* Melhorar a leitura das listas do Info Building */
+/* 14. INFO BUILDING PORTO */
+
+.info-building-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.project-status {
+    display: inline-block;
+    align-self: flex-start;
+
+    margin: 10px 0 16px;
+
+    padding: 5px 10px;
+
+    border: 1px solid #258c73;
+    border-radius: 5px;
+
+    color: #66d9b5;
+
+    background: rgba(37, 140, 115, 0.12);
+
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.info-building-description {
+    line-height: 1.7;
+}
 
 .info-building-features {
-    font-size: 0.94rem;
+    margin: 14px 0 18px;
+    padding-left: 20px;
+
+    font-size: 0.95rem;
     line-height: 1.7;
+
+    color: var(--text-secondary);
 }
 
 .info-building-features li {
     margin-bottom: 8px;
 }
 
-/* Manter proporções em ecrãs pequenos */
-
-@media (max-width: 680px) {
-
-    .cert-card {
-        font-size: 0.94rem;
-    }
-
-    .cert-card h4 {
-        font-size: 1.08rem;
-    }
-
-    .geospatial-wave-logo {
-        max-width: 220px;
-    }
-
+.info-building-actions {
+    margin-top: auto;
+    padding-top: 20px;
 }
 
-/* ============================================================
-   PORTFÓLIO TIAGO CARDOSO
-   LIGHTBOX - VISUALIZAÇÃO AMPLIADA DE IMAGENS
-   ============================================================ */
+.info-building-actions .link-pill {
+    padding: 10px 16px;
+}
 
-/* Fundo e área de visualização */
+/* 15. LIGHTBOX */
 
 .lightbox {
+    display: none;
+
+    position: fixed;
+    inset: 0;
+
+    background: rgba(2, 6, 23, 0.94);
+
+    z-index: 999;
+
+    justify-content: center;
+    align-items: center;
+
     padding: 16px;
     overflow: auto;
-    align-items: center;
-    justify-content: center;
 }
 
-/* Contentor da imagem */
+.lightbox.active {
+    display: flex;
+}
 
 .lightbox-content {
     width: 100%;
@@ -1074,9 +1005,9 @@ footer {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-}
 
-/* Imagem ampliada */
+    text-align: center;
+}
 
 .lightbox-content img {
     display: block;
@@ -1085,7 +1016,7 @@ footer {
     height: auto;
 
     max-width: 96vw;
-    max-height: 88vh;
+    max-height: 85vh;
 
     object-fit: contain;
 
@@ -1095,20 +1026,17 @@ footer {
     box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
 }
 
-/* Legenda */
-
 .lightbox-caption {
     max-width: 900px;
     margin-top: 12px;
+
+    color: var(--text-secondary);
 
     font-size: 0.95rem;
     line-height: 1.5;
 
     text-align: center;
-    color: var(--text-secondary);
 }
-
-/* Botão fechar */
 
 .lightbox-close {
     position: fixed;
@@ -1116,11 +1044,209 @@ footer {
     right: 22px;
 
     z-index: 1001;
+
+    background: #1e293b;
+    color: #ffffff;
+
+    border: 1px solid #475569;
+    border-radius: 8px;
+
+    padding: 8px 14px;
+
+    font-size: 0.9rem;
+    font-weight: 700;
+
+    cursor: pointer;
 }
 
-/* Adaptação a telemóveis */
+/* 16. RODAPÉ */
+
+footer {
+    margin-top: 60px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--border);
+
+    text-align: center;
+
+    font-size: 0.88rem;
+    color: var(--text-muted);
+}
+
+/* 17. ACESSIBILIDADE */
+
+:focus-visible {
+    outline: 3px solid var(--accent-warm);
+    outline-offset: 3px;
+}
+
+/* 18. TABLETS E ECRÃS MÉDIOS */
+
+@media (max-width: 1100px) {
+
+    .wrapper {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .cert-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+}
+
+@media (max-width: 920px) {
+
+    html {
+        scroll-padding-top: 120px;
+    }
+
+    .controls-bar {
+        padding: 8px 14px;
+    }
+
+    .controls-bar-inner {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .nav-anchors {
+        width: 100%;
+        overflow-x: auto;
+
+        gap: 14px;
+        scrollbar-width: none;
+    }
+
+    .nav-anchors::-webkit-scrollbar {
+        display: none;
+    }
+
+    .controls-right {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .wrapper {
+        padding-top: 112px;
+    }
+
+}
+
+/* 19. TELEMÓVEIS */
+
+@media (max-width: 760px) {
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
 
 @media (max-width: 680px) {
+
+    html {
+        scroll-padding-top: 120px;
+    }
+
+    .wrapper {
+        padding: 112px 16px 60px;
+    }
+
+    .hero {
+        padding: 24px 18px;
+    }
+
+    .hero-top {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero h1 {
+        font-size: 1.85rem;
+    }
+
+    .card-header {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    .card-meta {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .card-body {
+        padding: 0 16px 20px;
+    }
+
+    .timeline {
+        margin-left: 8px;
+        padding-left: 18px;
+    }
+
+    .controls-bar {
+        padding: 7px 12px;
+    }
+
+    .controls-bar-inner {
+        gap: 6px;
+    }
+
+    .nav-anchors {
+        width: 100%;
+
+        overflow-x: auto;
+        white-space: nowrap;
+
+        gap: 12px;
+        font-size: 0.78rem;
+
+        padding-bottom: 2px;
+    }
+
+    .controls-right {
+        width: 100%;
+        justify-content: space-between;
+        gap: 6px;
+    }
+
+    .lang-group {
+        padding: 2px;
+        gap: 2px;
+    }
+
+    button.lang-btn {
+        padding: 3px 7px;
+        font-size: 0.72rem;
+    }
+
+    .btn-group {
+        gap: 5px;
+    }
+
+    button.ctrl-btn {
+        padding: 4px 8px;
+        font-size: 0.73rem;
+    }
+
+    .cert-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .cert-card {
+        padding: 18px;
+    }
+
+    .cert-card h4 {
+        font-size: 1.08rem;
+    }
+
+    .geospatial-wave-logo {
+        max-width: 220px;
+    }
 
     .lightbox {
         padding: 10px;
@@ -1132,7 +1258,7 @@ footer {
 
     .lightbox-content img {
         max-width: 98vw;
-        max-height: 82vh;
+        max-height: 80vh;
     }
 
     .lightbox-caption {
