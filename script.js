@@ -2,42 +2,23 @@
 
 // ============================================================
 // PORTFÓLIO TIAGO CARDOSO
-// SISTEMA MULTILINGUE
-//
-// Idiomas: EN, PT, ES, FR
-// Português: Portugal
-//
-// Inclui:
-// - Traduções do portefólio
-// - Geospatial Wave
-// - Info Building Porto
-// - Navegação
-// - Expandir e recolher cartões
-// - Galerias e lightbox
-// ============================================================
-
-
-// ============================================================
-// 1. CONFIGURAÇÃO
+// SCRIPT PRINCIPAL
 // ============================================================
 
 const STORAGE_KEY = "tiago_portfolio_lang";
 
-let currentLang = "en";
-
 const VALID_LANGS = ["en", "pt", "es", "fr"];
+
+let currentLang = "en";
 
 
 // ============================================================
-// 2. OBTER TRADUÇÕES
+// TRADUÇÕES
 // ============================================================
 
 function getTranslations() {
 
-    if (
-        typeof translations !== "undefined" &&
-        translations
-    ) {
+    if (typeof translations !== "undefined") {
         return translations;
     }
 
@@ -49,15 +30,13 @@ function getTranslations() {
 }
 
 
-// ============================================================
-// 3. CONSULTAR TEXTO TRADUZIDO
-// ============================================================
-
 function getTranslatedText(key, lang) {
 
-    const targetLang = lang || currentLang || "en";
-
     const dict = getTranslations();
+
+    const targetLang = VALID_LANGS.includes(lang)
+        ? lang
+        : currentLang;
 
     if (
         dict[targetLang] &&
@@ -83,297 +62,23 @@ function getTranslatedText(key, lang) {
 }
 
 
-// ============================================================
-// 4. CONVERTER TRADUÇÃO EM TEXTO SIMPLES
-// ============================================================
-
 function plainTextFromKey(key, lang) {
 
     const translated = getTranslatedText(key, lang);
 
-    const tmp = document.createElement("div");
+    const temp = document.createElement("div");
 
-    tmp.innerHTML = translated;
+    temp.innerHTML = translated;
 
-    return tmp.textContent || tmp.innerText || "";
+    return temp.textContent || "";
 }
 
 
 // ============================================================
-// 5. ASSOCIAR CHAVES DE TRADUÇÃO
+// ALTERAR IDIOMA
 // ============================================================
 
-function associarTraducao(elemento, chave) {
-
-    if (!elemento || !chave) {
-        return;
-    }
-
-    elemento.setAttribute("data-i18n", chave);
-}
-
-
-// ============================================================
-// 6. IDENTIFICAR CARTÃO GEOSPATIAL WAVE
-// ============================================================
-
-function configurarGeospatialWave() {
-
-    const link = document.querySelector(
-        'a[href*="youtube.com/@GeospatialWave"]' +
-        '.link-pill'
-    );
-
-    if (!link) {
-        console.warn(
-            "Geospatial Wave: botão do cartão não encontrado."
-        );
-        return;
-    }
-
-    const card = link.closest(".cert-card");
-
-    if (!card) {
-        return;
-    }
-
-    // Categoria
-
-    associarTraducao(
-        card.querySelector(".cert-period"),
-        "wave.period"
-    );
-
-    // Título
-
-    associarTraducao(
-        card.querySelector("h4"),
-        "wave.title"
-    );
-
-    // Slogan
-
-    const slogan = card.querySelector(
-        ".geospatial-wave-slogan"
-    );
-
-    if (slogan) {
-        associarTraducao(
-            slogan,
-            "wave.slogan"
-        );
-    }
-
-    // Descrições
-
-    const descriptionContainer = card.querySelector(
-        ".geospatial-wave-description"
-    );
-
-    let descriptions = [];
-
-    if (descriptionContainer) {
-
-        descriptions = Array.from(
-            descriptionContainer.querySelectorAll("p")
-        );
-
-    } else {
-
-        // Compatibilidade com a versão anterior do HTML
-
-        descriptions = Array.from(
-            card.querySelectorAll("p")
-        ).filter(function(p) {
-
-            const text = p.textContent.trim();
-
-            return (
-                text.startsWith(
-                    "An educational science communication"
-                ) ||
-                text.startsWith(
-                    "Through visual storytelling"
-                )
-            );
-
-        });
-
-    }
-
-    if (descriptions[0]) {
-
-        associarTraducao(
-            descriptions[0],
-            "wave.desc1"
-        );
-
-    }
-
-    if (descriptions[1]) {
-
-        associarTraducao(
-            descriptions[1],
-            "wave.desc2"
-        );
-
-    }
-
-    // Botão YouTube
-
-    associarTraducao(
-        link,
-        "wave.button"
-    );
-
-}
-
-
-// ============================================================
-// 7. IDENTIFICAR CARTÃO INFO BUILDING PORTO
-// ============================================================
-
-function configurarInfoBuildingPorto() {
-
-    const link = document.querySelector(
-        'a[href*="info-building-porto"]'
-    );
-
-    if (!link) {
-
-        console.warn(
-            "Info Building Porto: ligação não encontrada."
-        );
-
-        return;
-    }
-
-    const card = link.closest(".cert-card");
-
-    if (!card) {
-        return;
-    }
-
-    // Categoria
-
-    associarTraducao(
-        card.querySelector(".cert-period"),
-        "building.period"
-    );
-
-    // Título
-
-    associarTraducao(
-        card.querySelector("h4"),
-        "building.title"
-    );
-
-    // Estado da aplicação
-
-    associarTraducao(
-        card.querySelector(".project-status"),
-        "building.status"
-    );
-
-    // Descrições
-
-    const descriptions = Array.from(
-        card.querySelectorAll(
-            ".info-building-description"
-        )
-    );
-
-    if (descriptions[0]) {
-
-        associarTraducao(
-            descriptions[0],
-            "building.desc1"
-        );
-
-    }
-
-    if (descriptions[1]) {
-
-        associarTraducao(
-            descriptions[1],
-            "building.desc2"
-        );
-
-    }
-
-    // Funcionalidades
-
-    const features = card.querySelectorAll(
-        ".info-building-features li"
-    );
-
-    features.forEach(function(feature, index) {
-
-        if (index < 5) {
-
-            associarTraducao(
-                feature,
-                "building.feature" + (index + 1)
-            );
-
-        }
-
-    });
-
-    // Tecnologias
-
-    const technologyParagraph = Array.from(
-        card.querySelectorAll("p")
-    ).find(function(p) {
-
-        const text = p.textContent.trim();
-
-        return (
-            text.startsWith("Technologies:") ||
-            text.startsWith("Tecnologias:") ||
-            text.startsWith("Tecnologías:") ||
-            text.startsWith("Technologies :")
-        );
-
-    });
-
-    if (technologyParagraph) {
-
-        associarTraducao(
-            technologyParagraph,
-            "building.technologies"
-        );
-
-    }
-
-    // Botão de acesso
-
-    associarTraducao(
-        link,
-        "building.button"
-    );
-
-}
-
-
-// ============================================================
-// 8. PREPARAR NOVOS PROJETOS
-// ============================================================
-
-function configurarProjetos() {
-
-    configurarGeospatialWave();
-
-    configurarInfoBuildingPorto();
-
-}
-
-
-// ============================================================
-// 9. ALTERAR IDIOMA
-// ============================================================
-
-function setLanguage(lang, persist) {
+function setLanguage(lang, persist = true) {
 
     currentLang = VALID_LANGS.includes(lang)
         ? lang
@@ -381,17 +86,289 @@ function setLanguage(lang, persist) {
 
     // Guardar preferência
 
-    if (persist !== false) {
-
+    if (persist) {
         try {
-
             localStorage.setItem(
                 STORAGE_KEY,
                 currentLang
             );
-
         } catch (error) {
-
             console.warn(
                 "Não foi possível guardar o idioma.",
-  
+                error
+            );
+        }
+    }
+
+    // Idioma do documento
+
+    document.documentElement.lang =
+        currentLang === "pt"
+            ? "pt-PT"
+            : currentLang;
+
+    // Atualizar botões
+
+    document.querySelectorAll(".lang-btn")
+        .forEach(function(button) {
+
+            const selected =
+                button.dataset.lang === currentLang;
+
+            button.classList.toggle(
+                "active",
+                selected
+            );
+
+            button.setAttribute(
+                "aria-pressed",
+                String(selected)
+            );
+        });
+
+    // Aplicar traduções
+
+    document.querySelectorAll("[data-i18n]")
+        .forEach(function(element) {
+
+            const key = element.dataset.i18n;
+
+            const translated = getTranslatedText(
+                key,
+                currentLang
+            );
+
+            if (translated !== "") {
+                element.innerHTML = translated;
+            }
+
+        });
+
+}
+
+
+// ============================================================
+// CARTÕES EXPANSÍVEIS
+// ============================================================
+
+function toggleCard(headerElement) {
+
+    if (!headerElement) return;
+
+    const card = headerElement.closest(".card-item");
+
+    if (card) {
+        card.classList.toggle("open");
+    }
+}
+
+
+function toggleAll(expand) {
+
+    const shouldExpand = Boolean(expand);
+
+    document.querySelectorAll(".card-item")
+        .forEach(function(card) {
+
+            card.classList.toggle(
+                "open",
+                shouldExpand
+            );
+
+        });
+
+    document.querySelectorAll("details.cert-box")
+        .forEach(function(details) {
+
+            details.open = shouldExpand;
+
+        });
+}
+
+
+// ============================================================
+// LIGHTBOX
+// ============================================================
+
+function openLightbox(src, caption = "") {
+
+    const lightbox = document.getElementById(
+        "lightbox"
+    );
+
+    const image = document.getElementById(
+        "lightbox-img"
+    );
+
+    const captionElement = document.getElementById(
+        "lightbox-caption"
+    );
+
+    if (!lightbox || !image || !captionElement) {
+        return;
+    }
+
+    image.src = src;
+
+    captionElement.textContent = caption;
+
+    lightbox.classList.add("active");
+
+    document.body.style.overflow = "hidden";
+}
+
+
+function openLightboxByKey(src, key) {
+
+    const caption = key
+        ? plainTextFromKey(key, currentLang)
+        : "";
+
+    openLightbox(src, caption);
+}
+
+
+function openCardLightbox(cardElement, src) {
+
+    const key = cardElement
+        ? cardElement.getAttribute("data-caption-key")
+        : "";
+
+    const caption = key
+        ? plainTextFromKey(key, currentLang)
+        : "";
+
+    openLightbox(src, caption);
+}
+
+
+function closeLightbox(event) {
+
+    const lightbox = document.getElementById(
+        "lightbox"
+    );
+
+    if (!lightbox) return;
+
+    if (
+        !event ||
+        event.target === lightbox ||
+        event.target.closest(".lightbox-close")
+    ) {
+
+        lightbox.classList.remove("active");
+
+        document.body.style.overflow = "";
+
+    }
+}
+
+
+// ============================================================
+// EVENTOS
+// ============================================================
+
+document.addEventListener("click", function(event) {
+
+    // Idiomas
+
+    const languageButton = event.target.closest(
+        ".lang-btn"
+    );
+
+    if (languageButton) {
+
+        setLanguage(
+            languageButton.dataset.lang,
+            true
+        );
+
+        return;
+    }
+
+    // Expandir tudo
+
+    if (event.target.closest("#btn-expand-all")) {
+
+        toggleAll(true);
+
+        return;
+    }
+
+    // Recolher tudo
+
+    if (event.target.closest("#btn-collapse-all")) {
+
+        toggleAll(false);
+
+        return;
+    }
+
+    // Cartões profissionais
+
+    const header = event.target.closest(
+        ".card-header"
+    );
+
+    if (
+        header &&
+        !header.hasAttribute("onclick")
+    ) {
+        toggleCard(header);
+    }
+
+});
+
+
+// ============================================================
+// TECLADO
+// ============================================================
+
+document.addEventListener("keydown", function(event) {
+
+    if (event.key === "Escape") {
+        closeLightbox();
+    }
+
+});
+
+
+// ============================================================
+// INICIALIZAÇÃO
+// ============================================================
+
+function initializePortfolio() {
+
+    let savedLanguage = "en";
+
+    try {
+
+        savedLanguage =
+            localStorage.getItem(STORAGE_KEY) || "en";
+
+    } catch (error) {
+
+        console.warn(
+            "Não foi possível recuperar o idioma.",
+            error
+        );
+
+    }
+
+    setLanguage(savedLanguage, false);
+
+}
+
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializePortfolio
+    );
+
+} else {
+
+    initializePortfolio();
+
+}
