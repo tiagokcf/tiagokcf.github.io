@@ -1,9 +1,13 @@
 /* ============================================================
-   PORTFÓLIO TIAGO CARDOSO
+   TIAGO CARDOSO
+   PORTFÓLIO PROFISSIONAL
    STYLE.CSS CONSOLIDADO
    ============================================================ */
 
-/* 1. CORES E VARIÁVEIS */
+
+/* ============================================================
+   1. IDENTIDADE VISUAL
+   ============================================================ */
 
 :root {
     --bg-main: #070b14;
@@ -22,7 +26,10 @@
     --border: #1e293b;
 }
 
-/* 2. CONFIGURAÇÃO GLOBAL */
+
+/* ============================================================
+   2. CONFIGURAÇÃO GLOBAL
+   ============================================================ */
 
 * {
     box-sizing: border-box;
@@ -58,16 +65,32 @@ a {
     overflow-wrap: anywhere;
 }
 
-/* 3. LARGURA GERAL */
+img {
+    max-width: 100%;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* ============================================================
+   3. CONTENTOR PRINCIPAL
+   ============================================================ */
 
 .wrapper {
     width: 100%;
     max-width: 1440px;
+
     margin: 0 auto;
+
     padding: 96px 32px 84px;
 }
 
-/* 4. APRESENTAÇÃO INICIAL */
+
+/* ============================================================
+   4. APRESENTAÇÃO INICIAL
+   ============================================================ */
 
 .hero {
     background: linear-gradient(
@@ -90,6 +113,7 @@ a {
 .hero-top {
     display: flex;
     align-items: center;
+
     gap: 24px;
     margin-bottom: 18px;
 }
@@ -105,7 +129,8 @@ a {
 
     border: 3px solid var(--accent);
 
-    box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+    box-shadow:
+        0 8px 24px rgba(56, 189, 248, 0.25);
 
     flex-shrink: 0;
     cursor: pointer;
@@ -142,6 +167,7 @@ a {
 .hero h1 {
     font-size: 2.35rem;
     margin: 0;
+
     color: #ffffff;
     line-height: 1.18;
 }
@@ -149,14 +175,16 @@ a {
 .hero .lead {
     font-size: 1.05rem;
     color: var(--text-secondary);
+
     margin: 0 0 14px;
 }
 
 .hero-links {
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
     align-items: center;
+
+    gap: 12px;
 
     padding-top: 16px;
     margin-top: 18px;
@@ -177,11 +205,23 @@ a {
     text-decoration: underline;
 }
 
-/* 5. BARRA DE NAVEGAÇÃO */
+
+/* ============================================================
+   5. BARRA DE NAVEGAÇÃO
+   ============================================================ */
 
 .controls-bar {
     display: flex;
     align-items: center;
+
+    position: fixed;
+
+    top: 0;
+    left: 0;
+    right: 0;
+
+    width: 100%;
+    z-index: 500;
 
     padding: 12px 20px;
 
@@ -189,15 +229,8 @@ a {
 
     border-bottom: 1px solid var(--border);
 
-    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-
-    width: 100%;
-    z-index: 500;
+    box-shadow:
+        0 10px 28px rgba(0, 0, 0, 0.5);
 
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -206,17 +239,20 @@ a {
 .controls-bar-inner {
     max-width: 1440px;
     width: 100%;
+
     margin: 0 auto;
 
     display: flex;
     justify-content: space-between;
     align-items: center;
+
     gap: 16px;
 }
 
 .nav-anchors {
     display: flex;
     align-items: center;
+
     gap: 16px;
 
     font-size: 0.85rem;
@@ -236,6 +272,7 @@ a {
 .controls-right {
     display: flex;
     align-items: center;
+
     gap: 10px;
 
     white-space: nowrap;
@@ -249,8 +286,8 @@ a {
     background: #09101f;
 
     padding: 4px;
-    border-radius: 8px;
 
+    border-radius: 8px;
     border: 1px solid var(--border);
 }
 
@@ -267,6 +304,7 @@ button.lang-btn {
     font-weight: 700;
 
     cursor: pointer;
+
     transition: all 0.2s ease;
 }
 
@@ -308,7 +346,10 @@ button.ctrl-btn:hover {
     border-color: var(--accent);
 }
 
-/* 6. CABEÇALHOS DAS SECÇÕES */
+
+/* ============================================================
+   6. CABEÇALHOS DAS SECÇÕES
+   ============================================================ */
 
 .section-header {
     width: 100%;
@@ -317,6 +358,7 @@ button.ctrl-btn:hover {
 
 .section-label {
     font-size: 0.78rem;
+
     text-transform: uppercase;
     letter-spacing: 1.5px;
 
@@ -326,6 +368,7 @@ button.ctrl-btn:hover {
 
 .section-title {
     font-size: 1.6rem;
+
     margin: 4px 0 6px;
     color: #ffffff;
 }
@@ -333,10 +376,14 @@ button.ctrl-btn:hover {
 .section-desc {
     font-size: 1rem;
     color: var(--text-muted);
+
     margin: 0;
 }
 
-/* 7. TRAJETÓRIA PROFISSIONAL */
+
+/* ============================================================
+   7. TRAJETÓRIA PROFISSIONAL
+   ============================================================ */
 
 .timeline {
     position: relative;
@@ -382,27 +429,31 @@ button.ctrl-btn:hover {
     height: 12px;
 
     border-radius: 50%;
+
     background: var(--accent);
 
-    box-shadow: 0 0 0 4px var(--bg-main);
+    box-shadow:
+        0 0 0 4px var(--bg-main);
 }
 
 .card-item.highlight-node::before {
     background: var(--accent-warm);
 
-    box-shadow: 0 0 12px rgba(245, 158, 11, 0.75);
+    box-shadow:
+        0 0 12px rgba(245, 158, 11, 0.75);
 }
 
 .card-header {
+    display: flex;
+
+    justify-content: space-between;
+    align-items: flex-start;
+
+    gap: 16px;
+
     padding: 19px 22px;
 
     cursor: pointer;
-
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-
     user-select: none;
 }
 
@@ -412,6 +463,7 @@ button.ctrl-btn:hover {
 
 .card-kicker {
     font-size: 0.76rem;
+
     text-transform: uppercase;
     letter-spacing: 1px;
 
@@ -442,6 +494,7 @@ button.ctrl-btn:hover {
 .card-meta {
     display: flex;
     align-items: center;
+
     gap: 12px;
     flex-shrink: 0;
 }
@@ -486,6 +539,7 @@ button.ctrl-btn:hover {
 
 .story-text {
     color: var(--text-secondary);
+
     font-size: 1rem;
     margin-top: 18px;
 }
@@ -506,7 +560,10 @@ button.ctrl-btn:hover {
     margin-bottom: 8px;
 }
 
-/* 8. GALERIAS E LIGAÇÕES */
+
+/* ============================================================
+   8. GALERIAS E LIGAÇÕES
+   ============================================================ */
 
 .evidence-box {
     margin-top: 18px;
@@ -522,6 +579,7 @@ button.ctrl-btn:hover {
 
 .evidence-title {
     font-size: 0.8rem;
+
     text-transform: uppercase;
     letter-spacing: 0.9px;
 
@@ -534,15 +592,17 @@ button.ctrl-btn:hover {
 .link-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
 
+    gap: 8px;
     margin: 10px 0 14px;
 }
 
 .link-pill {
     display: inline-flex;
+
     align-items: center;
     justify-content: center;
+
     gap: 6px;
 
     max-width: 100%;
@@ -573,7 +633,10 @@ button.ctrl-btn:hover {
 
 .photo-grid {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
     gap: 16px;
     margin-top: 12px;
 }
@@ -617,7 +680,10 @@ button.ctrl-btn:hover {
     line-height: 1.5;
 }
 
-/* 9. ELEMENTOS AUXILIARES */
+
+/* ============================================================
+   9. ELEMENTOS AUXILIARES
+   ============================================================ */
 
 .slot-wip {
     background: rgba(15, 23, 42, 0.65);
@@ -629,6 +695,7 @@ button.ctrl-btn:hover {
 
     display: flex;
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
 
@@ -662,14 +729,19 @@ button.ctrl-btn:hover {
     margin-top: 6px;
 }
 
-/* 10. CERTIFICAÇÕES E PROJETOS */
+
+/* ============================================================
+   10. CERTIFICAÇÕES E PROJETOS
+   ============================================================ */
 
 .cert-grid {
     display: grid;
 
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
 
     gap: 20px;
+
     margin-top: 16px;
 
     width: 100%;
@@ -693,9 +765,10 @@ details.cert-box {
 
 .cert-period {
     font-size: 0.83rem;
-    color: var(--accent);
 
+    color: var(--accent);
     font-weight: 700;
+
     margin-bottom: 6px;
 }
 
@@ -717,7 +790,10 @@ details.cert-box {
     color: var(--text-muted);
 }
 
-/* 11. CERTIFICAÇÕES EXPANSÍVEIS */
+
+/* ============================================================
+   11. CERTIFICAÇÕES EXPANSÍVEIS
+   ============================================================ */
 
 details.cert-box {
     background: var(--bg-card);
@@ -741,6 +817,7 @@ details.cert-box[open] {
 
 details.cert-box summary {
     list-style: none;
+
     cursor: pointer;
 
     padding: 16px 18px;
@@ -753,6 +830,7 @@ details.cert-box summary::-webkit-details-marker {
 
 .cert-summary-top {
     display: flex;
+
     justify-content: space-between;
     align-items: center;
 
@@ -762,6 +840,7 @@ details.cert-box summary::-webkit-details-marker {
 
 .cert-summary-period {
     font-size: 0.78rem;
+
     color: var(--accent);
     font-weight: 700;
 }
@@ -784,7 +863,9 @@ details.cert-box summary::-webkit-details-marker {
 
 details.cert-box[open] .cert-toggle-hint {
     color: var(--accent);
-    border-color: rgba(56, 189, 248, 0.4);
+
+    border-color:
+        rgba(56, 189, 248, 0.4);
 }
 
 details.cert-box summary h4 {
@@ -792,6 +873,7 @@ details.cert-box summary h4 {
 
     font-size: 1rem;
     color: #ffffff;
+
     line-height: 1.35;
 }
 
@@ -819,6 +901,7 @@ details.cert-box summary h4 {
 
 .cert-meta-list {
     list-style: none;
+
     margin: 0 0 10px;
     padding: 0;
 }
@@ -834,11 +917,71 @@ details.cert-box summary h4 {
 
 .cert-relevance {
     margin: 0;
+
     color: var(--text-muted);
     line-height: 1.6;
 }
 
-/* 12. PROJETO ACADÉMICO DO PORTO */
+
+/* ============================================================
+   12. OS TRÊS PROJETOS
+   ============================================================ */
+
+/* Estrutura uniforme */
+
+#producoes + .cert-grid > .cert-card {
+    display: flex;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+/* ------------------------------------------------------------
+   ANÁLISE GEOESPACIAL DO PORTO
+   ------------------------------------------------------------ */
+
+.porto-analysis-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.porto-analysis-image {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    margin: 22px 0;
+
+    min-height: 190px;
+}
+
+.porto-analysis-image .photo-card {
+    width: 100%;
+    max-width: 280px;
+}
+
+.porto-analysis-image img,
+.porto-analysis-image .photo-card img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+
+    object-fit: contain;
+}
+
+.porto-analysis-description {
+    margin-top: 14px;
+    line-height: 1.7;
+}
+
+.porto-analysis-technologies {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+/* Compatibilidade com o HTML anterior */
 
 .project-highlight {
     width: 100%;
@@ -852,6 +995,7 @@ details.cert-box summary h4 {
 
 .porto-project-preview .photo-card {
     display: block;
+
     width: 100%;
     max-width: 100%;
 }
@@ -871,7 +1015,10 @@ details.cert-box summary h4 {
     overflow-wrap: anywhere;
 }
 
-/* 13. GEOSPATIAL WAVE */
+
+/* ------------------------------------------------------------
+   GEOSPATIAL WAVE
+   ------------------------------------------------------------ */
 
 .geospatial-wave-card {
     display: flex;
@@ -880,6 +1027,7 @@ details.cert-box summary h4 {
 
 .geospatial-wave-slogan {
     color: var(--accent) !important;
+
     font-weight: 600;
 
     margin: 4px 0 14px !important;
@@ -887,6 +1035,7 @@ details.cert-box summary h4 {
 
 .geospatial-wave-image-link {
     display: block;
+
     width: 100%;
 
     text-align: center;
@@ -910,17 +1059,10 @@ details.cert-box summary h4 {
     margin-bottom: 14px;
 }
 
-.geospatial-wave-actions {
-    margin-top: auto;
-    padding-top: 20px;
-    text-align: center;
-}
 
-.geospatial-wave-actions .link-pill {
-    padding: 10px 16px;
-}
-
-/* 14. INFO BUILDING PORTO */
+/* ------------------------------------------------------------
+   INFO BUILDING PORTO
+   ------------------------------------------------------------ */
 
 .info-building-card {
     display: flex;
@@ -940,7 +1082,8 @@ details.cert-box summary h4 {
 
     color: #66d9b5;
 
-    background: rgba(37, 140, 115, 0.12);
+    background:
+        rgba(37, 140, 115, 0.12);
 
     font-size: 0.8rem;
     font-weight: 600;
@@ -964,16 +1107,48 @@ details.cert-box summary h4 {
     margin-bottom: 8px;
 }
 
+/* Imagem de capa do Info Building Porto */
+
+.info-building-card img {
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* ------------------------------------------------------------
+   BOTÕES DOS TRÊS PROJETOS
+   ------------------------------------------------------------ */
+
+.porto-analysis-actions,
+.geospatial-wave-actions,
 .info-building-actions {
     margin-top: auto;
+
     padding-top: 20px;
+    text-align: center;
 }
 
+.porto-analysis-actions .link-pill,
+.geospatial-wave-actions .link-pill,
 .info-building-actions .link-pill {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    max-width: 100%;
+
     padding: 10px 16px;
+
+    text-align: center;
+    white-space: normal;
 }
 
-/* 15. LIGHTBOX */
+
+/* ============================================================
+   13. LIGHTBOX
+   ============================================================ */
 
 .lightbox {
     display: none;
@@ -998,11 +1173,13 @@ details.cert-box summary h4 {
 
 .lightbox-content {
     width: 100%;
+
     max-width: 96vw;
     max-height: 94vh;
 
     display: flex;
     flex-direction: column;
+
     align-items: center;
     justify-content: center;
 
@@ -1023,7 +1200,8 @@ details.cert-box summary h4 {
     border-radius: 8px;
     border: 1px solid #334155;
 
-    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.6);
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.6);
 }
 
 .lightbox-caption {
@@ -1040,6 +1218,7 @@ details.cert-box summary h4 {
 
 .lightbox-close {
     position: fixed;
+
     top: 18px;
     right: 22px;
 
@@ -1059,7 +1238,10 @@ details.cert-box summary h4 {
     cursor: pointer;
 }
 
-/* 16. RODAPÉ */
+
+/* ============================================================
+   14. RODAPÉ
+   ============================================================ */
 
 footer {
     margin-top: 60px;
@@ -1073,14 +1255,20 @@ footer {
     color: var(--text-muted);
 }
 
-/* 17. ACESSIBILIDADE */
+
+/* ============================================================
+   15. ACESSIBILIDADE
+   ============================================================ */
 
 :focus-visible {
     outline: 3px solid var(--accent-warm);
     outline-offset: 3px;
 }
 
-/* 18. TABLETS E ECRÃS MÉDIOS */
+
+/* ============================================================
+   16. TABLETS E ECRÃS MÉDIOS
+   ============================================================ */
 
 @media (max-width: 1100px) {
 
@@ -1090,7 +1278,9 @@ footer {
     }
 
     .cert-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
         gap: 16px;
     }
 
@@ -1113,9 +1303,10 @@ footer {
 
     .nav-anchors {
         width: 100%;
-        overflow-x: auto;
 
+        overflow-x: auto;
         gap: 14px;
+
         scrollbar-width: none;
     }
 
@@ -1125,6 +1316,7 @@ footer {
 
     .controls-right {
         width: 100%;
+
         justify-content: space-between;
     }
 
@@ -1134,7 +1326,10 @@ footer {
 
 }
 
-/* 19. TELEMÓVEIS */
+
+/* ============================================================
+   17. TELEMÓVEIS
+   ============================================================ */
 
 @media (max-width: 760px) {
 
@@ -1174,6 +1369,7 @@ footer {
 
     .card-meta {
         width: 100%;
+
         justify-content: space-between;
     }
 
@@ -1208,6 +1404,7 @@ footer {
 
     .controls-right {
         width: 100%;
+
         justify-content: space-between;
         gap: 6px;
     }
@@ -1244,6 +1441,10 @@ footer {
         font-size: 1.08rem;
     }
 
+    .porto-analysis-image {
+        min-height: auto;
+    }
+
     .geospatial-wave-logo {
         max-width: 220px;
     }
@@ -1271,71 +1472,4 @@ footer {
         right: 10px;
     }
 
-}
-
-/* =====================================================
-   ALINHAMENTO DOS TRÊS PROJETOS
-   ===================================================== */
-
-#producoes + .cert-grid > .cert-card {
-    display: flex;
-    flex-direction: column;
-}
-
-/* Imagem do projeto académico */
-
-.porto-analysis-image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 22px 0;
-    min-height: 190px;
-}
-
-.porto-analysis-image .photo-card {
-    width: 100%;
-    max-width: 250px;
-}
-
-.porto-analysis-image img {
-    display: block;
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-}
-
-/* Descrição */
-
-.porto-analysis-description {
-    margin-top: 14px;
-    line-height: 1.7;
-}
-
-/* Tecnologias */
-
-.porto-analysis-technologies {
-    font-size: 0.88rem;
-    color: var(--text-secondary);
-}
-
-/* Botões alinhados na parte inferior */
-
-.porto-analysis-actions,
-.geospatial-wave-actions,
-.info-building-actions {
-    margin-top: auto;
-    padding-top: 20px;
-    text-align: center;
-}
-
-/* Evitar distorções */
-
-#producoes + .cert-grid > .cert-card {
-    min-width: 0;
-}
-
-@media (max-width: 680px) {
-    .porto-analysis-image {
-        min-height: auto;
-    }
 }
