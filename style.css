@@ -1272,3 +1272,70 @@ footer {
     }
 
 }
+
+/* =====================================================
+   ALINHAMENTO DOS TRÊS PROJETOS
+   ===================================================== */
+
+#producoes + .cert-grid > .cert-card {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Imagem do projeto académico */
+
+.porto-analysis-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 22px 0;
+    min-height: 190px;
+}
+
+.porto-analysis-image .photo-card {
+    width: 100%;
+    max-width: 250px;
+}
+
+.porto-analysis-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Descrição */
+
+.porto-analysis-description {
+    margin-top: 14px;
+    line-height: 1.7;
+}
+
+/* Tecnologias */
+
+.porto-analysis-technologies {
+    font-size: 0.88rem;
+    color: var(--text-secondary);
+}
+
+/* Botões alinhados na parte inferior */
+
+.porto-analysis-actions,
+.geospatial-wave-actions,
+.info-building-actions {
+    margin-top: auto;
+    padding-top: 20px;
+    text-align: center;
+}
+
+/* Evitar distorções */
+
+#producoes + .cert-grid > .cert-card {
+    min-width: 0;
+}
+
+@media (max-width: 680px) {
+    .porto-analysis-image {
+        min-height: auto;
+    }
+}
