@@ -794,3 +794,155 @@ footer {
         font-size: 0.73rem;
     }
 }
+
+/* ============================================================
+   PORTFÓLIO TIAGO CARDOSO
+   AJUSTE GLOBAL DE LARGURA E RESPONSIVIDADE
+   ============================================================ */
+
+
+/* 1. LARGURA GERAL DO WEBSITE */
+
+.wrapper {
+    width: 100%;
+    max-width: 1440px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 96px 32px 84px;
+}
+
+
+/* 2. BARRA DE NAVEGAÇÃO */
+
+.controls-bar-inner {
+    max-width: 1440px;
+}
+
+
+/* 3. SECÇÕES PRINCIPAIS */
+
+.section-header {
+    width: 100%;
+    max-width: 100%;
+}
+
+
+/* 4. TRAJETÓRIA PROFISSIONAL */
+
+.timeline {
+    width: calc(100% - 14px);
+}
+
+.card-item {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* 5. CERTIFICAÇÕES E PROJETOS */
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+    gap: 20px;
+    width: 100%;
+    align-items: stretch;
+}
+
+.cert-card,
+.cert-box {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* 6. GALERIAS DE IMAGENS */
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        3,
+        minmax(0, 1fr)
+    );
+    gap: 16px;
+}
+
+
+/* 7. MINIATURA DO PROJETO PORTO */
+
+.porto-project-preview {
+    width: 100%;
+    max-width: 100%;
+}
+
+.porto-project-preview .photo-card {
+    width: 100%;
+    max-width: 100%;
+}
+
+.porto-project-preview img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+
+/* 8. TABLETS */
+
+@media (max-width: 1000px) {
+
+    .wrapper {
+        padding-left: 24px;
+        padding-right: 24px;
+    }
+
+    .cert-grid {
+        grid-template-columns: repeat(
+            2,
+            minmax(0, 1fr)
+        );
+        gap: 16px;
+    }
+
+}
+
+
+/* 9. TELEMÓVEIS */
+
+@media (max-width: 680px) {
+
+    .wrapper {
+        padding: 96px 16px 60px;
+    }
+
+    .cert-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .photo-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        padding: 24px 18px;
+    }
+
+    .timeline {
+        margin-left: 8px;
+        padding-left: 18px;
+    }
+
+    .card-header {
+        padding: 16px;
+    }
+
+    .card-body {
+        padding: 0 16px 20px;
+    }
+
+}
